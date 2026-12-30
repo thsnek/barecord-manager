@@ -4,11 +4,6 @@ import android.os.Environment
 import app.revenge.manager.BuildConfig
 
 object Constants {
-    val TEAM_MEMBERS = listOf(
-        TeamMember("Palm", "Lead developer", "palmdevs"),
-        TeamMember("oSumAtrIX", "Developer", "osumatrix"),
-        TeamMember("Nexpid", "Developer", "nexpid"),
-    )
 
     // NOTE: This is no longer used
     val MOD_DIR = Environment.getExternalStorageDirectory().resolve(BuildConfig.MOD_NAME)
@@ -32,8 +27,3 @@ object Channels {
     const val UPDATE = "${BuildConfig.APPLICATION_ID}.notifications.UPDATE"
 }
 
-data class TeamMember(
-    val name: String,
-    val role: String,
-    val username: String = name
-)

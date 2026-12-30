@@ -9,9 +9,6 @@ import android.util.Log
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.paging.Pager
-import androidx.paging.PagingConfig
-import androidx.paging.cachedIn
 import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
 import app.revenge.manager.domain.manager.DownloadManager
@@ -25,10 +22,7 @@ import app.revenge.manager.installer.session.SessionInstaller
 import app.revenge.manager.installer.shizuku.ShizukuInstaller
 import app.revenge.manager.installer.shizuku.ShizukuPermissions
 import app.revenge.manager.network.dto.Release
-import app.revenge.manager.network.utils.CommitsPagingSource
 import app.revenge.manager.network.utils.dataOrNull
-import app.revenge.manager.network.utils.ifSuccessful
-import app.revenge.manager.utils.DiscordVersion
 import app.revenge.manager.utils.isMiui
 import app.revenge.manager.utils.showToast
 import cafe.adriel.voyager.core.model.ScreenModel
@@ -49,8 +43,6 @@ class HomeViewModel(
         Environment.DIRECTORY_DOWNLOADS
     ).resolve(BuildConfig.MANAGER_NAME).also { it.mkdirs() }
 
-    var discordVersions by mutableStateOf<Map<DiscordVersion.Type, DiscordVersion?>?>(null)
-        private set
 
     var release by mutableStateOf<Release?>(null)
         private set
@@ -58,21 +50,11 @@ class HomeViewModel(
     private var updateDownloadUrl by mutableStateOf<String?>(null)
     var showUpdateDialog by mutableStateOf(false)
     var isUpdating by mutableStateOf(false)
-    val commits = Pager(PagingConfig(pageSize = 30)) { CommitsPagingSource(repo) }.flow.cachedIn(
-        screenModelScope
-    )
 
     init {
-        getDiscordVersions()
         checkForUpdate()
     }
 
-    fun getDiscordVersions() {
-        screenModelScope.launch {
-            discordVersions = repo.getLatestDiscordVersions().dataOrNull
-            if (prefs.autoClearCache) autoClearCache()
-        }
-    }
 
     fun launchMod() {
         installManager.current?.let {
@@ -97,35 +79,13 @@ class HomeViewModel(
         }
     }
 
-    private fun autoClearCache() {
-        val currentVersion =
-            DiscordVersion.fromVersionCode(installManager.current?.versionCode.toString()) ?: return
-        val latestVersion = when {
-            prefs.discordVersion.isBlank() -> discordVersions?.get(prefs.channel)
-            else -> DiscordVersion.fromVersionCode(prefs.discordVersion)
-        } ?: return
-
-        if (latestVersion > currentVersion) {
-            for (file in (context.externalCacheDir ?: context.cacheDir).listFiles()
-                ?: emptyArray()) {
-                if (file.isDirectory) file.deleteRecursively()
-            }
-        }
-    }
 
     private fun checkForUpdate() {
         screenModelScope.launch {
-            release = repo.getLatestRelease("revenge-mod/revenge-manager").dataOrNull
+            release = repo.getLatestRelease(BuildConfig.MANAGER_REPO).dataOrNull
             release?.let {
                 updateDownloadUrl = it.assets.firstOrNull { asset -> asset.name.endsWith(".apk") }?.browserDownloadUrl
                 showUpdateDialog = it.tagName.removePrefix("v") != BuildConfig.VERSION_NAME
-            }
-            repo.getLatestRelease("revenge-mod/revenge-xposed").ifSuccessful {
-                if (prefs.moduleVersion != it.tagName) {
-                    prefs.moduleVersion = it.tagName
-                    val module = File(cacheDir, "xposed.apk")
-                    if (module.exists()) module.delete()
-                }
             }
         }
     }

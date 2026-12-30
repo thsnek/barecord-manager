@@ -20,13 +20,11 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
-import androidx.core.net.toUri
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
-import app.revenge.manager.domain.manager.Mirror
 import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.components.settings.SettingsButton
 import app.revenge.manager.ui.components.settings.SettingsItemChoice
@@ -56,29 +54,6 @@ class AdvancedSettings: Screen {
                     .verticalScroll(rememberScrollState())
                     .padding(bottom = DimenUtils.navBarPadding)
             ) {
-                SettingsItemChoice(
-                    label = stringResource(R.string.settings_check_updates),
-                    pref = prefs.updateDuration,
-                    labelFactory = {
-                        ctx.getString(it.labelRes)
-                    },
-                    onPrefChange = {
-                        prefs.updateDuration = it
-                        viewModel.updateCheckerDuration(it)
-                    }
-                )
-
-                SettingsItemChoice(
-                    label = stringResource(R.string.settings_mirror),
-                    pref = prefs.mirror,
-                    labelFactory = {
-                        it.baseUrl.toUri().authority ?: it.baseUrl
-                    },
-                    onPrefChange = {
-                        prefs.mirror = it
-                    }
-                )
-
                 SettingsItemChoice(
                     label = stringResource(R.string.install_method),
                     pref = prefs.installMethod,

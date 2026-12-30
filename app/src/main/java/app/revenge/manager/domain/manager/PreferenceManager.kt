@@ -22,7 +22,8 @@ class PreferenceManager(context: Context) :
 
     var appName by stringPreference("app_name", BuildConfig.MOD_NAME)
 
-    var discordVersion by stringPreference("discord_version", "")
+    // Pinned Discord version. 359024 = 359.24 Stable. Update only when necessary, after testing.
+    var discordVersion by stringPreference("discord_version", "359024")
 
     var moduleVersion by stringPreference("module_version", "")
 
@@ -42,7 +43,7 @@ class PreferenceManager(context: Context) :
 
     var channel by enumPreference("channel", DiscordVersion.Type.STABLE)
 
-    var updateDuration by enumPreference("update_duration", UpdateCheckerDuration.HOURLY)
+    var updateDuration by enumPreference("update_duration", UpdateCheckerDuration.DISABLED)
 
     var moduleLocation by filePreference("module_location", DEFAULT_MODULE_LOCATION)
 
