@@ -17,6 +17,17 @@ object ManifestPatcher {
     private const val COMPILE_SDK_VERSION = "compileSdkVersion"
     private const val COMPILE_SDK_VERSION_CODENAME = "compileSdkVersionCodename"
     private const val DRNE_PERMISSION = "DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+
+    // Tracker permissions renamed to a dead name so Android grants nothing.
+    private val TRACKER_PERMISSIONS = setOf(
+        "com.google.android.gms.permission.AD_ID",
+        "android.permission.ACCESS_ADSERVICES_ATTRIBUTION",
+        "android.permission.ACCESS_ADSERVICES_AD_ID",
+        "android.permission.ACCESS_ADSERVICES_TOPICS",
+        "android.permission.ACCESS_ADSERVICES_CUSTOM_AUDIENCE",
+        "com.google.android.finsky.permission.BIND_GET_INSTALL_REFERRER_SERVICE",
+    )
+    private const val DELETED_PERMISSION = "app.barecord.DELETED_TRACKER_PERMISSION"
     private const val DISCORD_DRNE_PERMISSION = "com.discord.$DRNE_PERMISSION"
 
     fun patchManifest(
@@ -84,9 +95,9 @@ object ManifestPatcher {
                                 ) {
                                     if(name == "name" && value == DISCORD_DRNE_PERMISSION) {
                                         super.attr(ns, name, resourceId, type, "$packageName.$DRNE_PERMISSION")
-                                    }
-
-                                    if (name != "maxSdkVersion") {
+                                    } else if (name == "name" && value in TRACKER_PERMISSIONS) {
+                                        super.attr(ns, name, resourceId, type, DELETED_PERMISSION)
+                                    } else if (name != "maxSdkVersion") {
                                         super.attr(ns, name, resourceId, type, value)
                                     }
 

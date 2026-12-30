@@ -34,7 +34,7 @@ import java.io.File
  *
  * Credit to rushii (github.com/rushiiMachine)
  *
- * @param discordVersion Version of Discord to inject Revenge into
+ * @param discordVersion Version of Discord to inject Barecord into
  */
 @Stable
 class StepRunner(
@@ -123,8 +123,8 @@ class StepRunner(
         add(DownloadModStep(patchedDir))
 
         // Patching
-        if (preferenceManager.patchIcon) add(ReplaceIconStep())
         add(PatchManifestsStep())
+        add(ReplaceIconStep())
         add(PresignApksStep(signedDir))
         add(AddModStep(signedDir, lspatchedDir))
 

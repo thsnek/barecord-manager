@@ -23,7 +23,7 @@ import org.koin.core.component.inject
 import java.util.zip.ZipFile
 
 /**
- * Replaces the existing app icons with Revenge tinted ones
+ * Replaces the existing app icons with brown Barecord ones
  */
 class ReplaceIconStep : Step() {
 

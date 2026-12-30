@@ -102,13 +102,15 @@ fun StepGroupCard(
                     .padding(start = 4.dp)
             ) {
                 steps.forEach { step ->
-                    StepRow(
-                        name = stringResource(step.nameRes),
-                        status = step.status,
-                        progress = step.progress,
-                        cached = (step as? DownloadStep)?.cached ?: false,
-                        duration = step.durationMs / 1000f
-                    )
+                    step.displayLabels.forEachIndexed { index, labelRes ->
+                        StepRow(
+                            name = stringResource(labelRes),
+                            status = step.status,
+                            progress = if (index == 0) step.progress else null,
+                            cached = index == 0 && ((step as? DownloadStep)?.cached ?: false),
+                            duration = if (index == step.displayLabels.lastIndex) step.durationMs / 1000f else -1f
+                        )
+                    }
                 }
             }
         }

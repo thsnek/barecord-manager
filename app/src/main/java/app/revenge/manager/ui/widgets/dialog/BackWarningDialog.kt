@@ -24,8 +24,8 @@ fun BackWarningDialog(
             FilledTonalButton(
                 onClick = onClose,
                 colors = ButtonDefaults.filledTonalButtonColors(
-                    containerColor = MaterialTheme.colorScheme.error,
-                    contentColor = MaterialTheme.colorScheme.onError
+                    containerColor = MaterialTheme.colorScheme.primaryContainer,
+                    contentColor = MaterialTheme.colorScheme.onPrimaryContainer
                 )
             ) {
                 Text(stringResource(R.string.action_dismiss_nevermind))
@@ -35,7 +35,7 @@ fun BackWarningDialog(
             TextButton(
                 onClick = onExitClick,
                 colors = ButtonDefaults.textButtonColors(
-                    contentColor = MaterialTheme.colorScheme.onErrorContainer
+                    contentColor = MaterialTheme.colorScheme.onSurface
                 )
             ) {
                 Text(stringResource(R.string.action_confirm_exit))
@@ -50,9 +50,9 @@ fun BackWarningDialog(
         icon = {
             Icon(Icons.Filled.Warning, contentDescription = null)
         },
-        containerColor = MaterialTheme.colorScheme.errorContainer,
-        iconContentColor = MaterialTheme.colorScheme.onErrorContainer,
-        titleContentColor = MaterialTheme.colorScheme.onErrorContainer,
-        textContentColor = MaterialTheme.colorScheme.onErrorContainer
+        containerColor = MaterialTheme.colorScheme.surfaceVariant,
+        iconContentColor = MaterialTheme.colorScheme.primary,
+        titleContentColor = MaterialTheme.colorScheme.onSurface,
+        textContentColor = MaterialTheme.colorScheme.onSurfaceVariant
     )
 }

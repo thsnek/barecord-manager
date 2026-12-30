@@ -66,11 +66,13 @@ fun StepRow(
                 )
             }
 
-            Text(
-                text = "%.2fs".format(duration), // Displays the duration rounded to the hundredths place. ex. 10.13s
-                style = MaterialTheme.typography.labelSmall,
-                maxLines = 1,
-            )
+            if (duration >= 0f) {
+                Text(
+                    text = "%.2fs".format(duration),
+                    style = MaterialTheme.typography.labelSmall,
+                    maxLines = 1,
+                )
+            }
         }
     }
 }
