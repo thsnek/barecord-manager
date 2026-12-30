@@ -15,8 +15,9 @@ import app.revenge.manager.utils.navigate
 fun SettingsCategory(
     icon: ImageVector,
     text: String,
-    subtext: String,
-    destination: (() -> Screen)? = null
+    subtext: String? = null,
+    destination: (() -> Screen)? = null,
+    onClick: (() -> Unit)? = null
 ) {
     val screen = destination?.invoke()
     val nav = LocalNavigator.current
@@ -24,13 +25,13 @@ fun SettingsCategory(
     Box(
         modifier = Modifier
             .clickable {
-                screen?.let { nav?.navigate(it) }
+                if (onClick != null) onClick() else screen?.let { nav?.navigate(it) }
             }
     ) {
         SettingsItem(
             icon = { Icon(icon, null) },
             text = { Text(text) },
-            secondaryText = { Text(subtext) }
+            secondaryText = { if (subtext != null) Text(subtext) }
         )
     }
 }

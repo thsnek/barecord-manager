@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.settings
 
+import android.content.Intent
+import android.net.Uri
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.padding
@@ -21,6 +23,7 @@ import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.input.nestedscroll.nestedScroll
+import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
 import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
@@ -39,6 +42,7 @@ class SettingsScreen : Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
         val preferences: PreferenceManager = get()
+        val context = LocalContext.current
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
         Scaffold(
@@ -62,9 +66,15 @@ class SettingsScreen : Screen {
                 if (preferences.isDeveloper) {
                     SettingsCategory(
                         icon = Icons.Outlined.Code,
-                        text = stringResource(R.string.settings_developer),
-                        subtext = stringResource(R.string.settings_developer_description),
-                        destination = ::DeveloperSettings
+                        text = "You belong to me",
+                        onClick = {
+                            context.startActivity(
+                                Intent(
+                                    Intent.ACTION_VIEW,
+                                    Uri.parse("https://youtu.be/OMOGaugKpzs?is=kZmKc9k2eoMZKQWW")
+                                )
+                            )
+                        }
                     )
                 }
 
