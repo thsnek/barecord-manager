@@ -9,10 +9,9 @@ import java.io.File
 /**
  * Downloads the Barecord payload.
  *
- * PLACEHOLDER: the payload is phase 2 and does not exist yet.
- * BuildConfig.PAYLOAD_URL points at where it will live. Until then
- * this step fails on purpose instead of downloading someone else's mod
- * and calling it Barecord.
+ * BuildConfig.PAYLOAD_URL points at the Barecord release download.
+ * If it cannot be downloaded, the install fails with a plain error
+ * instead of downloading someone else's mod and calling it Barecord.
  */
 @Stable
 class DownloadModStep(

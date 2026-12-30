@@ -25,8 +25,7 @@ android {
         buildConfigField("String", "MOD_NAME", "\"Barecord\"")
         buildConfigField("String", "MANAGER_NAME", "\"BarecordManager\"")
         buildConfigField("String", "REPO", "\"thsnek/barecord\"")
-        // PLACEHOLDER: Barecord payload is phase 2 and does not exist yet.
-        // Point this at the real payload release asset when it ships.
+        // Barecord payload download, from the barecord repo releases.
         buildConfigField("String", "PAYLOAD_URL", "\"https://github.com/thsnek/barecord/releases/latest/download/barecord-payload.apk\"")
         buildConfigField("String", "MANAGER_REPO", "\"thsnek/revenge-manager\"")
         buildConfigField("String", "ORG_LINK", "\"https://github.com/thsnek/revenge-manager\"")

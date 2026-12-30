@@ -24,10 +24,7 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -42,12 +39,9 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
-import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.screen.libraries.LibrariesScreen
 import app.revenge.manager.utils.DimenUtils
 import app.revenge.manager.utils.getBitmap
-import app.revenge.manager.utils.showToast
-import org.koin.androidx.compose.get
 
 class AboutScreen : Screen {
 
@@ -56,13 +50,11 @@ class AboutScreen : Screen {
     override fun Content() {
         val uriHandler = LocalUriHandler.current
         val navigator = LocalNavigator.currentOrThrow
-        val prefs: PreferenceManager = get()
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         val ctx = LocalContext.current
         val bitmap = remember {
             ctx.getBitmap(R.drawable.barecord_logo, 60).asImageBitmap()
         }
-        var tapCount by remember { mutableIntStateOf(0) }
 
         Scaffold(
             topBar = { TitleBar(scrollBehavior) },
@@ -98,19 +90,14 @@ class AboutScreen : Screen {
                     Text(
                         text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         style = MaterialTheme.typography.labelLarge,
-                        color = LocalContentColor.current.copy(alpha = 0.5f),
-                        modifier = Modifier.clickable(enabled = !prefs.isDeveloper) {
-                            tapCount++
-                            when (tapCount) {
-                                3 -> ctx.showToast(R.string.msg_seven_left)
-                                5 -> ctx.showToast(R.string.msg_five_left)
-                                8 -> ctx.showToast(R.string.msg_two_left)
-                                10 -> {
-                                    ctx.showToast(R.string.msg_unlocked)
-                                    prefs.isDeveloper = true
-                                }
-                            }
-                        }
+                        color = LocalContentColor.current.copy(alpha = 0.5f)
+                    )
+
+                    Text(
+                        text = stringResource(R.string.app_description),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = LocalContentColor.current.copy(alpha = 0.7f),
+                        modifier = Modifier.padding(horizontal = 16.dp)
                     )
                 }
 
@@ -119,14 +106,6 @@ class AboutScreen : Screen {
                     text = stringResource(R.string.about_credits),
                     style = MaterialTheme.typography.bodyMedium,
                     modifier = Modifier.padding(horizontal = 16.dp)
-                )
-
-                Text(
-                    text = "Revenge Manager team: Palm, oSumAtrIX, Nexpid. " +
-                        "Bunny and Vendetta lineage: Pylix, Fiery, Maisy, Wing, Kasi, rushii, Xinto.",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = LocalContentColor.current.copy(alpha = 0.7f),
-                    modifier = Modifier.padding(16.dp)
                 )
 
                 Text(

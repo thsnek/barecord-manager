@@ -22,7 +22,7 @@ class PreferenceManager(context: Context) :
 
     var appName by stringPreference("app_name", BuildConfig.MOD_NAME)
 
-    // Pinned Discord version. 359024 = 359.24 Stable. Update only when necessary, after testing.
+    // Pinned Discord version. 359024 = 359.24 Stable. Update only when necessary.
     var discordVersion by stringPreference("discord_version", "359024")
 
     var moduleVersion by stringPreference("module_version", "")
@@ -34,8 +34,6 @@ class PreferenceManager(context: Context) :
     var mirror by enumPreference("mirror", Mirror.DEFAULT)
 
     var monet by booleanPreference("monet", false)
-
-    var isDeveloper by booleanPreference("is_developer", false)
 
     var autoClearCache by booleanPreference("auto_clear_cache", true)
 

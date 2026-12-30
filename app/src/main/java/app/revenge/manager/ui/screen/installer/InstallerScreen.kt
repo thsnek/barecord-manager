@@ -41,7 +41,6 @@ import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
-import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.installer.step.StepStatus
 import app.revenge.manager.ui.viewmodel.installer.InstallerViewModel
 import app.revenge.manager.ui.widgets.dialog.BackWarningDialog
@@ -216,7 +215,6 @@ class InstallerScreen(
         onBackClick: () -> Unit,
         viewModel: InstallerViewModel
     ) {
-        val prefs: PreferenceManager = get()
         val nav = LocalNavigator.currentOrThrow
 
         TopAppBar(
@@ -230,7 +228,7 @@ class InstallerScreen(
                 }
             },
             actions = {
-                if (prefs.isDeveloper && viewModel.runner.completed) {
+                if (viewModel.runner.completed) {
                     IconButton(onClick = { nav.push(LogViewerScreen(viewModel.runner.logger.logs.toImmutableList())) }) {
                         Icon(
                             imageVector = Icons.Outlined.Article,

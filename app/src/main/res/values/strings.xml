@@ -1,20 +1,16 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">Barecord Manager</string>
+    <string name="app_description">yet another discord mod, but not a plugin one. just no ads/orbs/nitro bullshit</string>
 
     <string name="cd_library_author">Author: %1$s</string>
     <string name="cd_library_license">License: %1$s</string>
 
     <string name="msg_cleared_cache">Cache cleared successfully</string>
     <string name="msg_load_fail">Failed to load commits</string>
-    <string name="msg_coming_soon">Coming soon</string>
     <string name="msg_invalid_version">Invalid Discord version</string>
-    <string name="msg_seven_left">7 more taps</string>
-    <string name="msg_five_left">5 more taps</string>
-    <string name="msg_two_left">2 more taps</string>
     <string name="msg_loading">Loading…</string>
     <string name="msg_downgrade">Downgrade</string>
     <string name="msg_downgrade_disallowed">Cannot downgrade, try uninstalling first</string>
-    <string name="msg_unlocked">You are now a developer</string>
     <string name="msg_permission_grant">File permissions are required to use shared storage.</string>
     <string name="msg_shizuku_denied">Failed to obtain Shizuku permissions</string>
     <string name="msg_try_again">Would you like to try again?</string>
@@ -169,7 +165,7 @@
     <string name="battery_opt_dismiss">Later</string>
     <string name="battery_opt_error">Could not open battery optimization settings.</string>
 
-    <string name="version_latest">Discord %1$s, pinned and tested</string>
+    <string name="version_latest">Discord %1$s</string>
     <string name="version_target">Target: %1$s</string>
     <string name="version_current">Current: %1$s</string>
     <string name="install_method">Install method</string>
@@ -185,9 +181,9 @@
     <string name="step_delete_passkey">Deleting passkey button</string>
     <string name="step_delete_gift">Deleting the gift button</string>
     <string name="step_done">Done. go chat</string>
-    <string name="home_pinned">Discord 359.24, pinned and tested</string>
+    <string name="home_pinned">Discord 359.24</string>
     <string name="home_release_notes_title">v0.1.0</string>
-    <string name="home_release_notes">First release. Manager only, payload is next. Ads, orbs, quests, shop and decorations are on the deletion list.</string>
+    <string name="home_release_notes">First release of Barecord, based on Discord 359.24. Removed quests, orbs, shop, profile decorations, badges, activity cards and various promotional elements. Added local request filtering and cleaned up profiles and settings. Some things may still be broken.</string>
     <string name="label_fun_fact">fun fact</string>
-    <string name="about_credits">Built by Snek. Forked from Revenge Manager. Lineage: Vendetta, Bunny, Revenge. Licensed OSL-3.0. Not affiliated with Discord Inc.</string>
+    <string name="about_credits">Barecord Manager installs and updates Barecord. It\'s a fork of Revenge Manager with a bunch of stuff removed.\n\nDeveloped by thsnek.\n\nCredits to Palm, oSumAtrIX, Nexpid, Pylix, Fiery, Maisy, Wing, Kasi, rushii and Xinto for their work on Revenge, Bunny and Vendetta.\n\nLicensed under OSL-3.0.\n\nNot affiliated with Discord in any way, thank goodness.</string>
 </resources>

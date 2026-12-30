@@ -174,7 +174,7 @@ class StepRunner(
 
             // Add delay for human psychology and
             // better group visibility in UI (the active group can change way too fast)
-            if (!preferenceManager.isDeveloper && step.durationMs < 1000) {
+            if (step.durationMs < 1000) {
                 delay(1000L - step.durationMs)
             }
         }

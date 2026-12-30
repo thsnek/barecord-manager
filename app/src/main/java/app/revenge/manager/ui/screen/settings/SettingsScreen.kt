@@ -30,18 +30,15 @@ import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
-import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.ui.components.settings.SettingsCategory
 import app.revenge.manager.ui.screen.about.AboutScreen
 import app.revenge.manager.utils.DimenUtils
-import org.koin.androidx.compose.get
 
 class SettingsScreen : Screen {
 
     @Composable
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
-        val preferences: PreferenceManager = get()
         val context = LocalContext.current
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
@@ -63,35 +60,23 @@ class SettingsScreen : Screen {
                     destination = ::AdvancedSettings
                 )
 
-                if (preferences.isDeveloper) {
-                    SettingsCategory(
-                        icon = Icons.Outlined.Code,
-                        text = "You belong to me",
-                        onClick = {
-                            context.startActivity(
-                                Intent(
-                                    Intent.ACTION_VIEW,
-                                    Uri.parse("https://youtu.be/OMOGaugKpzs?is=kZmKc9k2eoMZKQWW")
-                                )
+                SettingsCategory(
+                    icon = Icons.Outlined.Code,
+                    text = "You belong to me",
+                    onClick = {
+                        context.startActivity(
+                            Intent(
+                                Intent.ACTION_VIEW,
+                                Uri.parse("https://youtu.be/OMOGaugKpzs?is=kZmKc9k2eoMZKQWW")
                             )
-                        }
-                    )
-                }
+                        )
+                    }
+                )
 
                 SettingsCategory(
                     icon = Icons.Outlined.Info,
                     text = stringResource(R.string.title_about),
-                    subtext = buildString {
-                        append(stringResource(R.string.app_name))
-                        append(" v${BuildConfig.VERSION_NAME}")
-                        if (preferences.isDeveloper) {
-                            append(" (${BuildConfig.GIT_COMMIT}")
-                            if (BuildConfig.GIT_LOCAL_CHANGES || BuildConfig.GIT_LOCAL_COMMITS) {
-                                append(" - Local")
-                            }
-                            append(")")
-                        }
-                    },
+                    subtext = stringResource(R.string.app_name) + " v${BuildConfig.VERSION_NAME}",
                     destination = ::AboutScreen
                 )
             }

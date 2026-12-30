@@ -10,17 +10,16 @@ This repo is the manager. It downloads the pinned Discord version
 (359.24 Stable), patches it on ur phone and installs it as Barecord.
 It does not redistribute Discord. That is the whole point of a manager.
 
-## Status
+## First release
 
-v0.1.0 is manager only. The Barecord payload is phase 2 and does not exist
-yet. The payload download URL is a placeholder constant
-(`PAYLOAD_URL` in `app/build.gradle.kts`) and the install will fail at
-"Downloading Barecord" until the payload ships. It will not silently
-download someone else's mod and call it Barecord.
+First release of Barecord, based on Discord 359.24. Removed quests, orbs,
+shop, profile decorations, badges, activity cards and various promotional
+elements. Added local request filtering and cleaned up profiles and
+settings. Some things may still be broken.
 
 ## Version policy
 
-One pinned Discord version, tested. Updates happen when necessary,
+One pinned Discord version. Updates happen when necessary,
 not every time Discord ships a new quest.
 
 ## Signing
@@ -34,5 +33,14 @@ the manager at patch time. That key lives in the manager's private storage.
 
 ## Credits
 
-Forked from Revenge Manager. Lineage: Vendetta, Bunny, Revenge.
-Licensed OSL-3.0, same as upstream. Not affiliated with Discord Inc.
+Barecord Manager installs and updates Barecord. It's a fork of Revenge
+Manager with a bunch of stuff removed.
+
+Developed by thsnek.
+
+Credits to Palm, oSumAtrIX, Nexpid, Pylix, Fiery, Maisy, Wing, Kasi, rushii
+and Xinto for their work on Revenge, Bunny and Vendetta.
+
+Licensed under OSL-3.0.
+
+Not affiliated with Discord in any way, thank goodness.
