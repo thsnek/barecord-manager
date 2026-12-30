@@ -5,7 +5,6 @@ import androidx.compose.foundation.basicMarquee
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -14,7 +13,6 @@ import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Delete
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.OpenInNew
-import androidx.compose.material.icons.filled.Refresh
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
 import androidx.compose.material3.ElevatedCard
@@ -37,7 +35,6 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import androidx.paging.compose.collectAsLazyPagingItems
 import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
 import app.revenge.manager.domain.manager.PreferenceManager
@@ -48,7 +45,6 @@ import app.revenge.manager.ui.viewmodel.home.HomeViewModel
 import app.revenge.manager.ui.widgets.AppIcon
 import app.revenge.manager.ui.widgets.dialog.BatteryOptimizationDialog
 import app.revenge.manager.ui.widgets.dialog.StoragePermissionsDialog
-import app.revenge.manager.ui.widgets.home.CommitList
 import app.revenge.manager.ui.widgets.updater.UpdateDialog
 import app.revenge.manager.utils.Constants
 import app.revenge.manager.utils.DiscordVersion
@@ -71,12 +67,11 @@ class HomeScreen : Screen {
             DiscordVersion.fromVersionCode(viewModel.installManager.current?.versionCode.toString())
         }
 
+        // Pinned version. No chasing Discord releases.
         val latestVersion =
-            remember(prefs.discordVersion, viewModel.discordVersions, prefs.channel) {
-                when {
-                    prefs.discordVersion.isBlank() -> viewModel.discordVersions?.get(prefs.channel)
-                    else -> DiscordVersion.fromVersionCode(prefs.discordVersion)
-                }
+            remember(prefs.discordVersion) {
+                DiscordVersion.fromVersionCode(prefs.discordVersion)
+                    ?: DiscordVersion(359, 24, DiscordVersion.Type.STABLE)
             }
 
         // == Dialogs == //
@@ -122,8 +117,15 @@ class HomeScreen : Screen {
                 )
 
                 Text(
-                    text = prefs.appName,
+                    text = "Barecord",
                     style = MaterialTheme.typography.titleLarge
+                )
+
+                Text(
+                    text = stringResource(R.string.app_description),
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = LocalContentColor.current.copy(alpha = 0.7f),
+                    textAlign = TextAlign.Center
                 )
 
                 Column(
@@ -142,28 +144,22 @@ class HomeScreen : Screen {
                         )
                     }
 
-                    val latestLabel =
-                        if (prefs.discordVersion.isNotBlank()) R.string.version_target else R.string.version_latest
-
-                    AnimatedVisibility(visible = latestVersion != null) {
-                        Text(
-                            text = stringResource(latestLabel, latestVersion.toString()),
-                            style = MaterialTheme.typography.labelLarge,
-                            color = LocalContentColor.current.copy(alpha = 0.5f),
-                            textAlign = TextAlign.Center
-                        )
-                    }
+                    Text(
+                        text = stringResource(R.string.home_pinned),
+                        style = MaterialTheme.typography.labelLarge,
+                        color = LocalContentColor.current.copy(alpha = 0.5f),
+                        textAlign = TextAlign.Center
+                    )
                 }
 
                 Button(
                     onClick = {
-                        navigator.navigate(InstallerScreen(latestVersion!!))
+                        navigator.navigate(InstallerScreen(latestVersion))
                     },
-                    enabled = latestVersion != null && (prefs.allowDowngrade || latestVersion >= (currentVersion ?: Constants.DUMMY_VERSION)),
+                    enabled = (prefs.allowDowngrade || latestVersion >= (currentVersion ?: Constants.DUMMY_VERSION)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     val label = when {
-                        latestVersion == null -> R.string.msg_loading
                         currentVersion == null -> R.string.action_install
                         currentVersion == latestVersion -> R.string.action_reinstall
                         latestVersion > currentVersion -> R.string.action_update
@@ -204,12 +200,21 @@ class HomeScreen : Screen {
                 }
 
                 ElevatedCard(
-                    modifier = Modifier
-                        .fillMaxSize()
+                    modifier = Modifier.fillMaxWidth()
                 ) {
-                    CommitList(
-                        commits = viewModel.commits.collectAsLazyPagingItems()
-                    )
+                    Column(
+                        modifier = Modifier.padding(16.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp)
+                    ) {
+                        Text(
+                            text = stringResource(R.string.home_release_notes_title),
+                            style = MaterialTheme.typography.titleMedium
+                        )
+                        Text(
+                            text = stringResource(R.string.home_release_notes),
+                            style = MaterialTheme.typography.bodyMedium
+                        )
+                    }
                 }
             }
         }
@@ -229,12 +234,6 @@ class HomeScreen : Screen {
         val viewModel: HomeViewModel = getScreenModel()
         val navigator = LocalNavigator.currentOrThrow
 
-        IconButton(onClick = { viewModel.getDiscordVersions() }) {
-            Icon(
-                imageVector = Icons.Filled.Refresh,
-                contentDescription = stringResource(R.string.action_reload)
-            )
-        }
         IconButton(onClick = { navigator.navigate(SettingsScreen()) }) {
             Icon(
                 imageVector = Icons.Outlined.Settings,

@@ -1,0 +1,30 @@
+package app.revenge.manager.ui.widgets.installer
+
+// Rotating installer fun facts. Verbatim, do not polish.
+val FUN_FACTS = listOf(
+    "Discord added ads and called them Quests. U are the product now.",
+    "Orbs are fake money u earn by watching ads to buy fake decorations. Incredible economy.",
+    "In 2025 a support vendor breach exposed about 70,000 government ID photos. Age verification, everyone.",
+    "Discord killed discriminators in 2023 and made everyone fight for usernames like it was 2007.",
+    "Clyde the AI chatbot lasted about a year before Discord deleted him. Even their mascot got laid off.",
+    "Discord laid off 17% of staff in January 2024, then kept shipping shop features. Priorities.",
+    "Nitro costs more than some streaming services. For a chat app. With emoji.",
+    "Profile decorations cost real money and do nothing. That is the whole feature.",
+    "Discord said no ads for years. Then Quests showed up wearing a fake moustache.",
+    "The gift button sits next to ur message box because accidental spending is a business model.",
+    "Checkpoint recaps ur year like Spotify Wrapped, except it is surveillance with confetti.",
+    "Discord has a shop, a currency, quests and collectibles. The chat part is legacy content.",
+    "Server boosts make people pay rent for emoji slots.",
+    "Discord's mobile app is hundreds of MB to send text messages. Text. Messages.",
+    "Wishlist lets ur friends see what slop u want to buy. Social shopping, in a chat app.",
+    "Activity tab tracks what u did for 30 days and calls it a feature.",
+    "Discord once tested NFT integration in 2021 and got bullied out of it. The one time users won.",
+    "Username changes, profile themes, nameplates, frames. Discord sells identity back to u in pieces.",
+    "Passkeys never worked on mods, so Barecord deleted the button. Discord kept it anyway.",
+    "Discord support tickets leaked through a vendor in 2025. Even asking for help was tracked.",
+    "Quests pay u in orbs, orbs buy decorations, decorations impress nobody. Full circle of slop.",
+    "Discord is valued in billions and still begs u for Nitro in every corner of the app.",
+    "The app icon picker exists so u can pay to change a square.",
+    "Discord added games, activities, a shop and ads before fixing search. Search still sucks.",
+    "Barecord deleted all of this in one install. Discord needed a decade to add it.",
+)

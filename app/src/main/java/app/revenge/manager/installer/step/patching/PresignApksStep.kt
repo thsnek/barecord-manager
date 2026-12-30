@@ -24,7 +24,7 @@ class PresignApksStep(
     private val signedDir: File
 ) : Step() {
 
-    override val group = StepGroup.PATCHING
+    override val group = StepGroup.INSTALLING
     override val nameRes = R.string.step_signing
 
     override suspend fun run(runner: StepRunner) {

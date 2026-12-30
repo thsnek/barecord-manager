@@ -29,6 +29,21 @@ import app.revenge.manager.installer.step.StepStatus
 import app.revenge.manager.installer.step.download.base.DownloadStep
 import app.revenge.manager.utils.thenIf
 
+private val PATCHING_LABEL_ORDER = listOf(
+    R.string.step_add_mod,
+    R.string.step_delete_quests,
+    R.string.step_delete_shop,
+    R.string.step_delete_decorations,
+    R.string.step_patch_manifests,
+    R.string.step_delete_checkpoint,
+    R.string.step_delete_activity,
+    R.string.step_delete_promoted,
+    R.string.step_delete_templates,
+    R.string.step_delete_passkey,
+    R.string.step_change_icon,
+    R.string.step_delete_gift,
+)
+
 /**
  * Collapsable card containing a group of steps
  *
@@ -101,13 +116,21 @@ fun StepGroupCard(
                     .padding(16.dp)
                     .padding(start = 4.dp)
             ) {
-                steps.forEach { step ->
+                // Display order is Snek's approved label order. Status, progress
+                // and duration stay tied to the real step each label belongs to,
+                // so a label only completes when its step actually completes.
+                val rows = steps.flatMap { step ->
+                    step.displayLabels.mapIndexed { index, labelRes -> Triple(step, index, labelRes) }
+                }.sortedBy { (_, _, labelRes) ->
+                    PATCHING_LABEL_ORDER.indexOf(labelRes).takeIf { it >= 0 } ?: Int.MAX_VALUE
+                }
+                rows.forEach { (step, index, labelRes) ->
                     StepRow(
-                        name = stringResource(step.nameRes),
+                        name = stringResource(labelRes),
                         status = step.status,
-                        progress = step.progress,
-                        cached = (step as? DownloadStep)?.cached ?: false,
-                        duration = step.durationMs / 1000f
+                        progress = if (index == 0) step.progress else null,
+                        cached = index == 0 && ((step as? DownloadStep)?.cached ?: false),
+                        duration = if (index == step.displayLabels.lastIndex) step.durationMs / 1000f else -1f
                     )
                 }
             }

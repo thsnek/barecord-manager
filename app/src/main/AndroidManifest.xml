@@ -51,7 +51,7 @@
                 <category android:name="android.intent.category.LAUNCHER"/>
             </intent-filter>
             <intent-filter>
-                <action android:name="app.revenge.actions.INSTALL"/>
+                <action android:name="app.barecord.actions.INSTALL"/>
                 <category android:name="android.intent.category.OPENABLE"/>
             </intent-filter>
         </activity>
@@ -67,8 +67,6 @@
                 <data android:scheme="package"/>
             </intent-filter>
         </receiver>
-
-        <receiver android:name=".updatechecker.reciever.UpdateBroadcastReceiver" android:exported="false"/>
 
         <provider
                 android:name="rikka.shizuku.ShizukuProvider"

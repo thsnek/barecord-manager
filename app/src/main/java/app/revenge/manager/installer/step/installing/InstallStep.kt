@@ -36,6 +36,11 @@ class InstallStep(
     override val group = StepGroup.INSTALLING
     override val nameRes = R.string.step_installing
 
+    override val displayLabels = listOf(
+        R.string.step_installing,
+        R.string.step_done,
+    )
+
     override suspend fun run(runner: StepRunner) {
         runner.logger.i("Installing apks")
         val files = lspatchedDir.listFiles()

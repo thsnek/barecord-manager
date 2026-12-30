@@ -2,5 +2,7 @@
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
-    <color name="brand">#FEB23A42</color>
+    <color name="brand">#FF3E2723</color>
+    <color name="brown">#FF795548</color>
+    <color name="tan">#FFD8B496</color>
 </resources>

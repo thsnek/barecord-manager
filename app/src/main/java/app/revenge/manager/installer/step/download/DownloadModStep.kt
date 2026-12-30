@@ -1,14 +1,17 @@
 package app.revenge.manager.installer.step.download
 
 import androidx.compose.runtime.Stable
+import app.revenge.manager.BuildConfig
 import app.revenge.manager.R
 import app.revenge.manager.installer.step.download.base.DownloadStep
 import java.io.File
 
 /**
- * Downloads the Revenge XPosed module
+ * Downloads the Barecord payload.
  *
- * https://github.com/revenge-mod/revenge-xposed
+ * BuildConfig.PAYLOAD_URL points at the Barecord release download.
+ * If it cannot be downloaded, the install fails with a plain error
+ * instead of downloading someone else's mod and calling it Barecord.
  */
 @Stable
 class DownloadModStep(
@@ -17,8 +20,8 @@ class DownloadModStep(
 
     override val nameRes = R.string.step_dl_mod
 
-    override val downloadFullUrl: String = "https://github.com/revenge-mod/revenge-xposed/releases/latest/download/app-release.apk"
+    override val downloadFullUrl: String = BuildConfig.PAYLOAD_URL
     override val destination = preferenceManager.moduleLocation
-    override val workingCopy = workingDir.resolve("xposed.apk")
+    override val workingCopy = workingDir.resolve("barecord-payload.apk")
 
 }

@@ -27,7 +27,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.DisposableEffect
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.key
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
@@ -38,12 +41,14 @@ import cafe.adriel.voyager.koin.getScreenModel
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.R
-import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.installer.step.StepStatus
 import app.revenge.manager.ui.viewmodel.installer.InstallerViewModel
 import app.revenge.manager.ui.widgets.dialog.BackWarningDialog
 import app.revenge.manager.ui.widgets.dialog.DownloadFailedDialog
+import app.revenge.manager.ui.widgets.installer.FUN_FACTS
 import app.revenge.manager.ui.widgets.installer.StepGroupCard
+import androidx.compose.material3.MaterialTheme
+import kotlinx.coroutines.delay
 import app.revenge.manager.utils.DiscordVersion
 import okhttp3.internal.toImmutableList
 import org.koin.androidx.compose.get
@@ -143,6 +148,27 @@ class InstallerScreen(
                     }
                 }
 
+                Spacer(modifier = Modifier.height(24.dp))
+
+                var factIndex by remember { mutableIntStateOf(0) }
+                LaunchedEffect(Unit) {
+                    while (true) {
+                        delay(5000)
+                        factIndex = (factIndex + 1) % FUN_FACTS.size
+                    }
+                }
+                Text(
+                    text = stringResource(R.string.label_fun_fact),
+                    style = MaterialTheme.typography.labelLarge,
+                    color = MaterialTheme.colorScheme.primary
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = FUN_FACTS[factIndex],
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                )
+
                 if (viewModel.runner.completed) {
                     Spacer(modifier = Modifier.height(16.dp))
 
@@ -189,7 +215,6 @@ class InstallerScreen(
         onBackClick: () -> Unit,
         viewModel: InstallerViewModel
     ) {
-        val prefs: PreferenceManager = get()
         val nav = LocalNavigator.currentOrThrow
 
         TopAppBar(
@@ -203,7 +228,7 @@ class InstallerScreen(
                 }
             },
             actions = {
-                if (prefs.isDeveloper && viewModel.runner.completed) {
+                if (viewModel.runner.completed) {
                     IconButton(onClick = { nav.push(LogViewerScreen(viewModel.runner.logger.logs.toImmutableList())) }) {
                         Icon(
                             imageVector = Icons.Outlined.Article,

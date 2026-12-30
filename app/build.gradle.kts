@@ -1,4 +1,5 @@
 import java.io.ByteArrayOutputStream
+import java.util.Properties
 
 plugins {
     alias(libs.plugins.aboutlibraries)
@@ -14,22 +15,25 @@ android {
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "app.revenge.manager"
+        applicationId = "app.barecord.manager"
         minSdk = 28
         targetSdk = 34
         versionName = version.toString()
         versionCode = versionName!!.removePrefix("v").split("-").first().replace(".", "").toInt()
 
 
-        buildConfigField("String", "MOD_NAME", "\"Revenge\"")
-        buildConfigField("String", "MANAGER_NAME", "\"RevengeManager\"")
-        buildConfigField("String", "REPO", "\"revenge-mod/bundle\"")
-        buildConfigField("String", "ORG_LINK", "\"https://github.com/revenge-mod\"")
-        buildConfigField("String", "INVITE_LINK", "\"https://discord.gg/ddcQf3s2Uq\"")
-        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.revenge\"")
-        buildConfigField("int", "MODDED_APP_ICON", "0xFEB23A42")
-        buildConfigField("int", "MODDED_APP_ICON_ALPHA", "0xFFFBB33C")
-        buildConfigField("int", "MODDED_APP_ICON_OTHER", "0xFFD3575E")
+        buildConfigField("String", "MOD_NAME", "\"Barecord\"")
+        buildConfigField("String", "MANAGER_NAME", "\"BarecordManager\"")
+        buildConfigField("String", "REPO", "\"thsnek/barecord\"")
+        // Barecord payload download, from the barecord repo releases.
+        buildConfigField("String", "PAYLOAD_URL", "\"https://github.com/thsnek/barecord/releases/latest/download/barecord-payload.apk\"")
+        buildConfigField("String", "MANAGER_REPO", "\"thsnek/revenge-manager\"")
+        buildConfigField("String", "ORG_LINK", "\"https://github.com/thsnek/revenge-manager\"")
+        buildConfigField("String", "INVITE_LINK", "\"https://github.com/thsnek\"")
+        buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.barecord\"")
+        buildConfigField("int", "MODDED_APP_ICON", "0xFF3E2723")
+        buildConfigField("int", "MODDED_APP_ICON_ALPHA", "0xFF795548")
+        buildConfigField("int", "MODDED_APP_ICON_OTHER", "0xFF3E2723")
 
         buildConfigField("String", "GIT_BRANCH", "\"${getCurrentBranch()}\"")
         buildConfigField("String", "GIT_COMMIT", "\"${getLatestCommit()}\"")
@@ -52,13 +56,22 @@ android {
                 "proguard-rules.pro",
             )
 
-            val keystoreFile = file("keystore.jks")
-            signingConfig = if (keystoreFile.exists()) {
+            // Release signing: keystore path/passwords come from env or
+            // keystore.properties (gitignored). Never commit the keystore.
+            val ksProps = Properties().apply {
+                val f = rootProject.file("keystore.properties")
+                if (f.exists()) f.inputStream().use { load(it) }
+            }
+            fun ksValue(env: String, prop: String) =
+                System.getenv(env) ?: ksProps.getProperty(prop)
+            val keystorePath = ksValue("KEYSTORE_PATH", "storeFile")
+            val keystoreFile = keystorePath?.let { file(it) }
+            signingConfig = if (keystoreFile != null && keystoreFile.exists()) {
                  signingConfigs.create("release") {
                     storeFile = keystoreFile
-                    storePassword = System.getenv("KEYSTORE_PASSWORD")
-                    keyAlias = System.getenv("KEYSTORE_ENTRY_ALIAS")
-                    keyPassword = System.getenv("KEYSTORE_ENTRY_PASSWORD")
+                    storePassword = ksValue("KEYSTORE_PASSWORD", "storePassword")
+                    keyAlias = ksValue("KEYSTORE_ENTRY_ALIAS", "keyAlias") ?: "barecord"
+                    keyPassword = ksValue("KEYSTORE_ENTRY_PASSWORD", "keyPassword")
                 }
             } else signingConfigs["debug"]
         }

@@ -22,7 +22,8 @@ class PreferenceManager(context: Context) :
 
     var appName by stringPreference("app_name", BuildConfig.MOD_NAME)
 
-    var discordVersion by stringPreference("discord_version", "")
+    // Pinned Discord version. 359024 = 359.24 Stable. Update only when necessary.
+    var discordVersion by stringPreference("discord_version", "359024")
 
     var moduleVersion by stringPreference("module_version", "")
 
@@ -34,15 +35,13 @@ class PreferenceManager(context: Context) :
 
     var monet by booleanPreference("monet", false)
 
-    var isDeveloper by booleanPreference("is_developer", false)
-
     var autoClearCache by booleanPreference("auto_clear_cache", true)
 
     var theme by enumPreference("theme", Theme.SYSTEM)
 
     var channel by enumPreference("channel", DiscordVersion.Type.STABLE)
 
-    var updateDuration by enumPreference("update_duration", UpdateCheckerDuration.HOURLY)
+    var updateDuration by enumPreference("update_duration", UpdateCheckerDuration.DISABLED)
 
     var moduleLocation by filePreference("module_location", DEFAULT_MODULE_LOCATION)
 
@@ -55,6 +54,8 @@ class PreferenceManager(context: Context) :
     var allowDowngrade by booleanPreference("allow_downgrade", false)
 
     var hasAskedForBatteryOpt by booleanPreference("has_asked_for_battery_opt", false)
+
+    var easterEggUnlocked by booleanPreference("easter_egg_unlocked", false)
 
     init {
         if (mirror !in Mirror.entries) {

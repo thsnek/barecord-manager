@@ -34,7 +34,7 @@ import java.io.File
  *
  * Credit to rushii (github.com/rushiiMachine)
  *
- * @param discordVersion Version of Discord to inject Revenge into
+ * @param discordVersion Version of Discord to inject Barecord into
  */
 @Stable
 class StepRunner(
@@ -123,8 +123,8 @@ class StepRunner(
         add(DownloadModStep(patchedDir))
 
         // Patching
-        if (preferenceManager.patchIcon) add(ReplaceIconStep())
         add(PatchManifestsStep())
+        add(ReplaceIconStep())
         add(PresignApksStep(signedDir))
         add(AddModStep(signedDir, lspatchedDir))
 
@@ -174,7 +174,7 @@ class StepRunner(
 
             // Add delay for human psychology and
             // better group visibility in UI (the active group can change way too fast)
-            if (!preferenceManager.isDeveloper && step.durationMs < 1000) {
+            if (step.durationMs < 1000) {
                 delay(1000L - step.durationMs)
             }
         }

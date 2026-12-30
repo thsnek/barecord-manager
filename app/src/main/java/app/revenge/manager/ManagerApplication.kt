@@ -4,17 +4,11 @@ import android.app.Application
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.content.Context
-import androidx.work.ExistingPeriodicWorkPolicy
-import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import app.revenge.manager.di.httpModule
 import app.revenge.manager.di.managerModule
 import app.revenge.manager.di.repositoryModule
 import app.revenge.manager.di.viewModelModule
-import app.revenge.manager.domain.manager.PreferenceManager
-import app.revenge.manager.domain.manager.UpdateCheckerDuration
-import app.revenge.manager.updatechecker.worker.UpdateWorker
-import org.koin.android.ext.android.get
 import org.koin.android.ext.koin.androidContext
 import org.koin.core.context.startKoin
 
@@ -34,16 +28,9 @@ class ManagerApplication : Application() {
             )
         }
 
-        val prefs: PreferenceManager = get()
-
-        if (prefs.updateDuration != UpdateCheckerDuration.DISABLED) {
-            val duration = prefs.updateDuration
-            WorkManager.getInstance(applicationContext).enqueueUniquePeriodicWork(
-                "app.revenge.manager.UPDATE_CHECK",
-                ExistingPeriodicWorkPolicy.KEEP,
-                PeriodicWorkRequestBuilder<UpdateWorker>(duration.time, duration.unit).build()
-            )
-        }
+        // No periodic update checks. Barecord checks its own releases on Home.
+        WorkManager.getInstance(applicationContext)
+            .cancelUniqueWork("app.revenge.manager.UPDATE_CHECK")
     }
 
     private fun initNotificationChannels() {
@@ -51,7 +38,7 @@ class ManagerApplication : Application() {
 
         val updates = NotificationChannel(
             "${BuildConfig.APPLICATION_ID}.notifications.UPDATE",
-            "Discord updates",
+            "Barecord updates",
             NotificationManager.IMPORTANCE_DEFAULT
         )
 
