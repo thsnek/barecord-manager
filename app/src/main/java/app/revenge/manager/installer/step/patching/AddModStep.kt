@@ -5,6 +5,7 @@ import app.revenge.manager.R
 import app.revenge.manager.installer.step.Step
 import app.revenge.manager.installer.step.StepGroup
 import app.revenge.manager.installer.step.StepRunner
+import app.revenge.manager.installer.step.download.DownloadBaseStep
 import app.revenge.manager.installer.step.download.DownloadModStep
 import java.io.File
 
@@ -39,18 +40,30 @@ class AddModStep(
 
     override suspend fun run(runner: StepRunner) {
         val mod = runner.getCompletedStep<DownloadModStep>().workingCopy
+        val baseApkName = runner.getCompletedStep<DownloadBaseStep>().workingCopy.name
 
         runner.logger.i("Adding ${BuildConfig.MOD_NAME} payload with LSPatch")
         val files = signedDir.listFiles()
             ?.takeIf { it.isNotEmpty() }
             ?: throw Error("Missing APKs from signing step")
 
+        val (baseApks, splitApks) = files.partition { it.name == baseApkName }
+        val baseApk = baseApks.singleOrNull()
+            ?: throw Error("Missing base APK ($baseApkName) from signing step")
+
+        lspatchedDir.mkdirs()
+
         app.revenge.manager.installer.util.Patcher.patch(
             runner.logger,
             outputDir = lspatchedDir,
-            apkPaths = files.map { it.absolutePath },
+            apkPaths = listOf(baseApk.absolutePath),
             embeddedModules = listOf(mod.absolutePath)
         )
+
+        splitApks.forEach { split ->
+            runner.logger.i("Copying signed split APK ${split.name}")
+            split.copyTo(File(lspatchedDir, split.name), overwrite = true)
+        }
     }
 
 }
