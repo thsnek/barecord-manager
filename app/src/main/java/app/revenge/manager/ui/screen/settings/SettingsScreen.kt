@@ -29,6 +29,8 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.BuildConfig
+import app.revenge.manager.domain.manager.PreferenceManager
+import org.koin.androidx.compose.get
 import app.revenge.manager.R
 import app.revenge.manager.ui.components.settings.SettingsCategory
 import app.revenge.manager.ui.screen.about.AboutScreen
@@ -40,6 +42,7 @@ class SettingsScreen : Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     override fun Content() {
         val context = LocalContext.current
+        val prefs: PreferenceManager = get()
         val scrollBehavior = TopAppBarDefaults.exitUntilCollapsedScrollBehavior()
 
         Scaffold(
@@ -60,7 +63,7 @@ class SettingsScreen : Screen {
                     destination = ::AdvancedSettings
                 )
 
-                SettingsCategory(
+                if (prefs.easterEggUnlocked) SettingsCategory(
                     icon = Icons.Outlined.Code,
                     text = "You belong to me",
                     onClick = {

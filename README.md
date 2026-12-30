@@ -1,6 +1,6 @@
 # Barecord Manager
 
-yet another discord mod, but not a plugin one. just no ads/orbs/nitro bullshit.
+A discord mod focused on removing features rather than adding them.
 
 Barecord is a Discord mod focused on privacy. It deletes ads, orbs, quests,
 shop and nitro upsells, decorations and the tracking underneath. No plugins,

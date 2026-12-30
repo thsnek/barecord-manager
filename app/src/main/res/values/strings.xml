@@ -1,6 +1,6 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <string name="app_name" translatable="false">Barecord Manager</string>
-    <string name="app_description">yet another discord mod, but not a plugin one. just no ads/orbs/nitro bullshit</string>
+    <string name="app_description">A discord mod focused on removing features rather than adding them.</string>
 
     <string name="cd_library_author">Author: %1$s</string>
     <string name="cd_library_license">License: %1$s</string>

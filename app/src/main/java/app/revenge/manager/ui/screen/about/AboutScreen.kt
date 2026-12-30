@@ -1,5 +1,7 @@
 package app.revenge.manager.ui.screen.about
 
+import android.widget.Toast
+
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -24,7 +26,10 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.material3.TopAppBarScrollBehavior
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -38,6 +43,8 @@ import cafe.adriel.voyager.core.screen.Screen
 import cafe.adriel.voyager.navigator.LocalNavigator
 import cafe.adriel.voyager.navigator.currentOrThrow
 import app.revenge.manager.BuildConfig
+import app.revenge.manager.domain.manager.PreferenceManager
+import org.koin.androidx.compose.get
 import app.revenge.manager.R
 import app.revenge.manager.ui.screen.libraries.LibrariesScreen
 import app.revenge.manager.utils.DimenUtils
@@ -52,6 +59,8 @@ class AboutScreen : Screen {
         val navigator = LocalNavigator.currentOrThrow
         val scrollBehavior = TopAppBarDefaults.pinnedScrollBehavior()
         val ctx = LocalContext.current
+        val prefs: PreferenceManager = get()
+        var versionTaps by remember { mutableIntStateOf(0) }
         val bitmap = remember {
             ctx.getBitmap(R.drawable.barecord_logo, 60).asImageBitmap()
         }
@@ -90,14 +99,25 @@ class AboutScreen : Screen {
                     Text(
                         text = "v${BuildConfig.VERSION_NAME} (${BuildConfig.VERSION_CODE})",
                         style = MaterialTheme.typography.labelLarge,
-                        color = LocalContentColor.current.copy(alpha = 0.5f)
-                    )
-
-                    Text(
-                        text = stringResource(R.string.app_description),
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = LocalContentColor.current.copy(alpha = 0.7f),
-                        modifier = Modifier.padding(horizontal = 16.dp)
+                        color = LocalContentColor.current.copy(alpha = 0.5f),
+                        modifier = Modifier.clickable {
+                            versionTaps++
+                            val toastText = when (versionTaps) {
+                                2 -> "Every breath you take"
+                                3 -> "Every move you make"
+                                4 -> "Every bond you break"
+                                5 -> "Every step you take"
+                                6 -> "I'll be watching you"
+                                7 -> {
+                                    prefs.easterEggUnlocked = true
+                                    "You belong to me"
+                                }
+                                else -> null
+                            }
+                            if (toastText != null) {
+                                Toast.makeText(ctx, toastText, Toast.LENGTH_SHORT).show()
+                            }
+                        }
                     )
                 }
 

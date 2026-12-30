@@ -55,6 +55,8 @@ class PreferenceManager(context: Context) :
 
     var hasAskedForBatteryOpt by booleanPreference("has_asked_for_battery_opt", false)
 
+    var easterEggUnlocked by booleanPreference("easter_egg_unlocked", false)
+
     init {
         if (mirror !in Mirror.entries) {
             mirror = Mirror.DEFAULT
