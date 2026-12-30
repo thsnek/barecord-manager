@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
-    <string name="app_name" translatable="false">Revenge Manager</string>
+    <string name="app_name" translatable="false">Barecord Manager</string>
 
     <string name="cd_library_author">Author: %1$s</string>
     <string name="cd_library_license">License: %1$s</string>
@@ -28,18 +28,18 @@
     <string name="group_patch">Patching</string>
     <string name="group_installing">Installing</string>
 
-    <string name="step_dl_base">Downloading base apk</string>
-    <string name="step_dl_lib">Downloading libraries apk</string>
-    <string name="step_dl_lang">Downloading language apk</string>
-    <string name="step_dl_res">Downloading resources apk</string>
-    <string name="step_dl_mod">Downloading Revenge</string>
+    <string name="step_dl_base">Downloading Discord 359.24 (pinned)</string>
+    <string name="step_dl_lib">Downloading libraries</string>
+    <string name="step_dl_lang">Downloading language pack</string>
+    <string name="step_dl_res">Downloading resources</string>
+    <string name="step_dl_mod">Downloading Barecord</string>
 
-    <string name="step_change_icon">Changing app icon</string>
-    <string name="step_patch_manifests">Patching app manifests</string>
-    <string name="step_add_mod">Injecting Revenge</string>
+    <string name="step_change_icon">Painting it brown</string>
+    <string name="step_patch_manifests">Deleting trackers</string>
+    <string name="step_add_mod">Deleting ads and orbs slop</string>
 
-    <string name="step_signing">Signing APKs</string>
-    <string name="step_installing">Installing APKs</string>
+    <string name="step_signing">Signing Barecord</string>
+    <string name="step_installing">Installing Barecord</string>
 
     <string name="installer_success">Installed successfully</string>
     <string name="installer_aborted">Install canceled</string>
@@ -74,8 +74,8 @@
     <string name="action_reload">Reload</string>
     <string name="action_open_about">Open about</string>
     <string name="action_open_settings">Open settings</string>
-    <string name="action_tap_to_install">Tap to install Revenge for Discord %1$s</string>
-    <string name="action_confirm_exit">Exit anyways</string>
+    <string name="action_tap_to_install">Tap to install Barecord for Discord %1$s</string>
+    <string name="action_confirm_exit">Exit anyway</string>
     <string name="action_dismiss_nevermind">Nevermind</string>
     <string name="action_dismiss_no_thanks">No thanks</string>
     <string name="action_try_again">Try again</string>
@@ -88,7 +88,7 @@
     <string name="action_share_logs">Share logs</string>
     <string name="action_more_options">More options</string>
 
-    <string name="msg_back_warning">Exiting the installer before its finished could corrupt downloaded files, are you sure you want to do that?</string>
+    <string name="msg_back_warning">Leaving now cancels the install. Sure?</string>
 
     <string name="installer_cached">Cached</string>
 
@@ -98,8 +98,8 @@
     <string name="title_update">Update available!</string>
     <string name="title_about">About</string>
     <string name="title_permission_grant">Grant permissions</string>
-    <string name="title_update_available">New Discord update available!</string>
-    <string name="title_warning">Warning</string>
+    <string name="title_update_available">New Barecord update available!</string>
+    <string name="title_warning">Leave installer?</string>
     <string name="title_dl_failed">Download failed</string>
     <string name="title_logs">Logs</string>
     <string name="title_os_libraries">Open source libraries</string>
@@ -123,13 +123,13 @@
     <string name="settings_dynamic_color">Dynamic color</string>
     <string name="settings_dynamic_color_description">Only available on Android 12 and up</string>
     <string name="settings_theme">Theme</string>
-    <string name="settings_check_updates">Check for Discord updates</string>
+    <string name="settings_check_updates">Check for Barecord updates</string>
 
     <string name="settings_customization">Customization</string>
-    <string name="settings_customization_description">Customize your Revenge installation</string>
+    <string name="settings_customization_description">Customize your Barecord installation</string>
     <string name="settings_app_name">App name</string>
     <string name="settings_app_icon">Replace app icon</string>
-    <string name="settings_app_icon_description">Uses the Revenge icon instead of Discord\'s</string>
+    <string name="settings_app_icon_description">Uses the Barecord icon instead of Discord\'s</string>
 
     <string name="settings_advanced">Advanced</string>
     <string name="settings_advanced_description">Modify downloading and installation</string>
@@ -148,12 +148,12 @@
     <string name="settings_debuggable">Debuggable</string>
     <string name="settings_debuggable_description">Enable debuggable flag</string>
     <string name="settings_allow_downgrade">Allow downgrading</string>
-    <string name="settings_allow_downgrade_description">Bypass downgrade check by Revenge Manager, useful if your device already allows downgrading through root</string>
+    <string name="settings_allow_downgrade_description">Bypass downgrade check by Barecord Manager, useful if your device already allows downgrading through root</string>
 
     <string name="settings_logs_alternate_lines">Alternate lines</string>
     <string name="settings_logs_line_wrap">Wrap lines</string>
 
-    <string name="update_description">Revenge Manager %1$s is available!</string>
+    <string name="update_description">Barecord Manager %1$s is available!</string>
 
     <string name="channel_stable">Stable</string>
     <string name="channel_beta">Beta</string>
@@ -171,10 +171,25 @@
     <string name="battery_opt_dismiss">Later</string>
     <string name="battery_opt_error">Could not open battery optimization settings.</string>
 
-    <string name="version_latest">Latest: %1$s</string>
+    <string name="version_latest">Discord %1$s, pinned and tested</string>
     <string name="version_target">Target: %1$s</string>
     <string name="version_current">Current: %1$s</string>
     <string name="install_method">Install method</string>
     <string name="default_installer">PackageManager (recommended)</string>
     <string name="shizuku_installer">Shizuku</string>
+    <string name="step_delete_quests">Deleting quests</string>
+    <string name="step_delete_shop">Deleting shop and nitro slop</string>
+    <string name="step_delete_decorations">Deleting decoration slop</string>
+    <string name="step_delete_checkpoint">Deleting checkpoint and wishlist</string>
+    <string name="step_delete_activity">Deleting activity tab</string>
+    <string name="step_delete_promoted">Deleting promoted games</string>
+    <string name="step_delete_templates">Deleting server templates</string>
+    <string name="step_delete_passkey">Deleting passkey button</string>
+    <string name="step_delete_gift">Deleting the gift button</string>
+    <string name="step_done">Done. go chat</string>
+    <string name="home_pinned">Discord 359.24, pinned and tested</string>
+    <string name="home_release_notes_title">v0.1.0</string>
+    <string name="home_release_notes">First release. Manager only, payload is next. Ads, orbs, quests, shop and decorations are on the deletion list.</string>
+    <string name="label_fun_fact">fun fact</string>
+    <string name="about_credits">Built by Snek. Forked from Revenge Manager. Lineage: Vendetta, Bunny, Revenge. Licensed OSL-3.0. Not affiliated with Discord Inc.</string>
 </resources>

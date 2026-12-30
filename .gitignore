@@ -85,3 +85,8 @@ lint/tmp/
 # lint/reports/
 
 node_modules/
+
+# Signing secrets, never commit
+*.keystore
+*.jks
+keystore.properties
