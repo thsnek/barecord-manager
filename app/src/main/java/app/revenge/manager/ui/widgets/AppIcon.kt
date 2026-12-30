@@ -16,8 +16,10 @@ fun AppIcon(
     modifier: Modifier = Modifier
 ) {
     // One brown icon. No channel variants, no customization.
+    // Raster PNG, not the adaptive-icon XML: Compose painterResource
+    // cannot load AdaptiveIconDrawable and crashes on it.
     Image(
-        painter = painterResource(id = R.mipmap.ic_launcher),
+        painter = painterResource(id = R.drawable.barecord_logo),
         contentDescription = null,
         modifier = modifier.clip(CircleShape)
     )
