@@ -1,80 +1,38 @@
-<p align="center">
-  <picture>
-    <source
-      width="512px"
-      media="(prefers-color-scheme: dark)"
-      srcset="assets/wordmark/wordmark+slogan-dark.svg"
-    >
-    <img
-      width="512px"
-      src="assets/wordmark/wordmark+slogan-light.svg"
-    >
-  </picture>
-  <br>
-  <a href="https://revenge-mod.github.io/">
-       <picture>
-           <source height="32px" media="(prefers-color-scheme: dark)" srcset="assets/logo/logo-dark.svg" />
-           <img height="32px" src="assets/logo/logo-light.svg" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-   <a href="https://discord.com/invite/ddcQf3s2Uq">
-       <picture>
-           <source height="32px" media="(prefers-color-scheme: dark)" srcset="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-           <img height="32px" src="https://user-images.githubusercontent.com/13122796/178032563-d4e084b7-244e-4358-af50-26bde6dd4996.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
-   <a href="https://github.com/revenge-mod">
-       <picture>
-           <source height="32px" media="(prefers-color-scheme: dark)" srcset="https://i.ibb.co/dMMmCrW/Git-Hub-Mark.png" />
-           <img height="32px" src="https://i.ibb.co/9wV3HGF/Git-Hub-Mark-Light.png" />
-       </picture>
-   </a>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+# Barecord Manager
 
-   </a>
-</p>
+yet another discord mod, but not a plugin one. just no ads/orbs/nitro bullshit.
 
-# 💊 Revenge Manager
+Barecord is a Discord mod focused on privacy. It deletes ads, orbs, quests,
+shop and nitro upsells, decorations and the tracking underneath. No plugins,
+no themes, none of that.
 
-![GitHub Workflow Status (with event)](https://img.shields.io/github/actions/workflow/status/revenge-mod/revenge-manager/release.yml)
-![Open Software License 3](https://img.shields.io/badge/License-OSL%20v3-yellow.svg)
+This repo is the manager. It downloads the pinned Discord version
+(359.24 Stable), patches it on ur phone and installs it as Barecord.
+It does not redistribute Discord. That is the whole point of a manager.
 
-Application to use Revenge on Android.
+## Status
 
-## ❓ About
+v0.1.0 is manager only. The Barecord payload is phase 2 and does not exist
+yet. The payload download URL is a placeholder constant
+(`PAYLOAD_URL` in `app/build.gradle.kts`) and the install will fail at
+"Downloading Barecord" until the payload ships. It will not silently
+download someone else's mod and call it Barecord.
 
-Revenge Manager is an application that installs and updates [Revenge](https://github.com/revenge-mod/revenge-bundle),
-a modification for Discord.
+## Version policy
 
-## 💪 Features
+One pinned Discord version, tested. Updates happen when necessary,
+not every time Discord ships a new quest.
 
-Some of the features Revenge Manager provides are:
+## Signing
 
-- 📲 **Install**: Download Discord and install Revenge on it
-- 🔁 **Update**: Update Revenge to the latest version
-- 🔔 **Notifications**: Be notified when a new version of Revenge is available
-- 📃 **Changelog**: See the changelog of Revenge
+Release builds sign with a local keystore. Put `keystore.properties`
+in the repo root (gitignored) or set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`,
+`KEYSTORE_ENTRY_ALIAS`, `KEYSTORE_ENTRY_PASSWORD`. Never commit the keystore.
 
-## 🔽 Download
+The patched Discord APK gets its own signing key generated on-device by
+the manager at patch time. That key lives in the manager's private storage.
 
-You can download the most recent version of Revenge Manager from
-[here](https://github.com/revenge-mod/revenge-manager/releases/latest).  
-Learn how to use Revenge Manager by following the [documentation](/docs).
+## Credits
 
-## 📚 Everything else
-
-### 📙 Contributing
-
-Thank you for considering contributing to Revenge Manager.
-You can find the contribution guidelines [here](CONTRIBUTING.md).
-
-### 🛠️ Building
-
-To build a Revenge Manager, you can follow the [documentation](/docs).
-
-### 📃 Documentation
-
-You can find the documentation of Revenge Manager [here](/docs).
-
-## 📜 Licence
-
-Revenge Manager is licensed under the OSLv3 license. Please see the [license file](LICENSE) for more information.
+Forked from Revenge Manager. Lineage: Vendetta, Bunny, Revenge.
+Licensed OSL-3.0, same as upstream. Not affiliated with Discord Inc.
