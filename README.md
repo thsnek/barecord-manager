@@ -1,4 +1,4 @@
-<div align="center">
+ <div align="center">
 
 <img src="assets/logo/barecord-logo.png" width="112" height="112" alt="Barecord logo" />
 
@@ -33,12 +33,6 @@ This repo is the manager. It downloads the pinned Discord version (359.24 Stable
 ## Version policy
 
 One pinned Discord version. Updates happen when necessary, not every time Discord ships a new quest.
-
-## Signing
-
-Release builds sign with a local keystore. Put `keystore.properties` in the repo root (gitignored) or set `KEYSTORE_PATH`, `KEYSTORE_PASSWORD`, `KEYSTORE_ENTRY_ALIAS`, `KEYSTORE_ENTRY_PASSWORD`. Never commit the keystore.
-
-The patched Discord APK gets its own signing key generated on-device by the manager at patch time. That key lives in the manager's private storage.
 
 ## Credits
 
