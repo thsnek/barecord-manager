@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Barecord — Discord, stripped back.</title>
+  <meta name="description" content="Barecord is an Android mod that removes ads, quests, Nitro upsells and other distractions from Discord. Learn how to install it with Barecord Manager.">
+  <link rel="icon" href="logo.png">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <a class="source" href="https://github.com/thsnek/barecord-manager"><img src="icons/github.svg" alt="">thsnek / <strong>barecord-manager</strong></a>
+    <nav><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
+  </header>
+  <main>
+    <div class="overview">
+      <section>
+        <div class="title">
+          <img src="logo.png" alt="">
+          <div><h1>Barecord</h1><small>Android · Beta</small></div>
+        </div>
+        <p>A discord mod focused on removing features rather than adding them.</p>
+        <p class="description">Discord kept adding stuff nobody asked for. Ads renamed to quests, fake money, a shop, decorations for ur name. Every other mod adds plugins and themes on top. Barecord deletes stuff instead.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/thsnek/barecord-manager/releases/latest"><img src="icons/download.svg" alt="">Download Manager</a>
+          <a href="#install">How to install</a>
+        </div>
+      </section>
+      <section class="screens" aria-label="App screenshots">
+        <input type="radio" name="screen" id="settings" checked>
+        <label for="settings">Settings</label>
+        <a href="settings.jpg"><img src="settings.jpg" alt="Barecord settings. Open full screenshot"></a>
+        <input type="radio" name="screen" id="profile">
+        <label for="profile">Profile</label>
+        <a href="profile.jpg"><img src="profile.jpg" alt="Barecord profile. Open full screenshot"></a>
+        <input type="radio" name="screen" id="edit">
+        <label for="edit">Edit profile</label>
+        <a href="edit-profile.jpg"><img src="edit-profile.jpg" alt="Barecord profile editor. Open full screenshot"></a>
+      </section>
+      <section class="removed">
+        <h2>What's removed</h2>
+        <ul>
+          <li>Ads, quests, orbs, sponsored games</li>
+          <li>Shop, nitro upsells, collectibles, gift button</li>
+          <li>Avatar decorations, profile effects, nameplates, badges</li>
+          <li>Activity tab, activity cards, Checkpoint, wishlist</li>
+          <li>Bookmarks, reminders, profile notes</li>
+        </ul>
+        <p class="note">Decorations gone permanently. Don't ask for a toggle.</p>
+      </section>
+    </div>
+    <section class="split" id="install">
+      <h2>Installation</h2>
+      <ol>
+        <li><h3><a href="https://github.com/thsnek/barecord-manager/releases/latest">Download Barecord Manager</a>.</h3>Manager APK, not payload. Payload alone does nothing.</li>
+        <li><h3>Install it.</h3>Android may ask allow installs from browser. Play Protect complains too, normal, install anyway.</li>
+        <li><h3>Tap Install.</h3>Manager downloads Discord 359.24, patches it on ur phone, deletes the slop. Done, go chat.</li>
+      </ol>
+    </section>
+    <section class="split" id="faq">
+      <h2>FAQ</h2>
+      <div>
+        <details><summary>Play Protect warning?</summary>Normal for patched apps. Manager patches Discord on ur phone, signature isn't Discord's, Play Protect complains. Tap more details, install anyway.</details>
+        <details><summary>Is Barecord official?</summary>No. Independent mod, beta, not affiliated with Discord, thank goodness.</details>
+        <details><summary>Will I get banned?</summary>Not for using a custom client. Selfbot, spam or scam and yes. That's on you.</details>
+        <details><summary>Why do I need a manager?</summary>Redistributing Discord's APK is how you get sued. Manager downloads Discord on ur phone and patches it there.</details>
+        <details><summary>Which APK do I download?</summary>Manager. Not payload. Payload alone does nothing, manager fetches it.</details>
+        <details><summary>Can I turn features back on?</summary>You can't. Deleting them is the point. Want shop and quests back, use stock Discord.</details>
+        <details><summary>Does it make my chats private?</summary>Some tracking blocked, messages still go through Discord's servers. Not anonymous, won't pretend to be.</details>
+        <details><summary>iOS?</summary>Android only, sorry.</details>
+        <details><summary>Plugins? Themes?</summary>Every other mod does that. This one deletes stuff instead.</details>
+        <details><summary>Where are my orbs/decorations?</summary>Gone. Orbs were fake money for watching ads, decorations did nothing. You will survive. #dontgamble</details>
+        <details><summary>Discord version?</summary>359.24, pinned and tested. Updates when necessary, not every week.</details>
+        <details><summary>Something broke.</summary>Beta. Report it on GitHub with ur phone model and what u tapped.</details>
+        <details><summary>Can you add X?</summary>No. Feature requests are how every other mod ended up bloated. Removal requests, maybe.</details>
+      </div>
+    </section>
+  </main>
+  <footer><span>Made by thsnek · Unaffiliated with Discord</span><a href="https://github.com/thsnek/barecord-manager/blob/main/LICENSE">OSL 3.0 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></footer>
+</body>
+</html>
