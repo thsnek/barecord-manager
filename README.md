@@ -1,53 +1,74 @@
- <div align="center">
+<div align="center">
 
-<img src="assets/logo/barecord-logo.png" width="112" height="112" alt="Barecord logo" />
+<img src="logo.png" width="128" alt="Barecord logo">
 
-# Barecord Manager
+# Barecord
 
-**A discord mod focused on removing features rather than adding them.**
+A discord mod focused on removing features rather than adding them.
 
-<p>
-  <a href="https://github.com/thsnek/barecord/releases/latest">
-    <img src="https://img.shields.io/github/v/release/thsnek/barecord?style=flat-square&label=Release&labelColor=3E2723&color=795548" alt="Latest Release" />
-  </a>
-  <img src="https://img.shields.io/badge/Discord-359.24%20Stable-795548?style=flat-square&labelColor=3E2723" alt="Discord 359.24 Stable" />
-  <img src="https://img.shields.io/badge/Platform-Android-795548?style=flat-square&labelColor=3E2723" alt="Platform Android" />
-  <a href="LICENSE">
-    <img src="https://img.shields.io/badge/License-OSL--3.0-795548?style=flat-square&labelColor=3E2723" alt="License OSL-3.0" />
-  </a>
-</p>
+[![Release](https://img.shields.io/github/v/release/thsnek/barecord-manager?color=795548)](https://github.com/thsnek/barecord-manager/releases/latest)
+[![Platform](https://img.shields.io/badge/platform-Android-795548)]()
+[![Status](https://img.shields.io/badge/status-beta-795548)]()
+[![License](https://img.shields.io/badge/license-OSL--3.0-795548)]()
 
 </div>
 
----
+## What is this
 
-Barecord is a Discord mod focused on privacy. It deletes ads, orbs, quests, shop and nitro upsells, decorations and the tracking underneath. No plugins, no themes, none of that.
+Discord kept adding stuff nobody asked for. Ads renamed to quests, fake money, a shop, decorations for your name, decorations for your avatar, decorations for your profile, a wishlist like it's a shopping app.
 
-This repo is the manager. It downloads the pinned Discord version (359.24 Stable), patches it on ur phone and installs it as Barecord. It does not redistribute Discord. That is the whole point of a manager.
+Every other discord mod looks the same anyway. Plugins, themes, fonts, experiments, a settings page longer than Discord's own. Barecord deletes stuff instead of piling more on top.
 
-## First release
+It's in beta, some things may still be broken. Android only.
 
-> [!NOTE]
-> First release of Barecord, based on Discord 359.24. Removed quests, orbs, shop, profile decorations, badges, activity cards and various promotional elements. Added local request filtering and cleaned up profiles and settings. Some things may still be broken.
+## Download
 
-## Version policy
+Get **Barecord Manager** from the [latest release](https://github.com/thsnek/barecord-manager/releases/latest), install it, tap Install. It downloads Discord 359.24 and patches it on your phone.
 
-One pinned Discord version. Updates happen when necessary, not every time Discord ships a new quest.
+Don't download `barecord-payload.apk` by itself. It's not an app. The manager grabs it automatically.
+
+## Screenshots
+
+| Profile | Edit Profile | Settings |
+| :---: | :---: | :---: |
+| <img src="screenshots/profile.jpg" width="240" alt="Barecord profile"> | <img src="screenshots/edit-profile.jpg" width="240" alt="Barecord edit profile"> | <img src="screenshots/settings.jpg" width="240" alt="Barecord settings"> |
+
+## Deleted
+
+- Ads, quests and orbs
+- Shop, nitro upsells and collectibles
+- Profile decorations, avatar decorations, profile effects and nameplates
+- Badges, wishlist and Checkpoint
+- Activity tab and activity cards
+- Promoted games and sponsored content
+- Server templates, Student Hub and join communities recommendations
+- Gift button, bookmarks, reminders and profile notes
+- Trackers and ad permissions where possible
+
+Decorations are gone permanently. Don't ask for a toggle.
+
+## Privacy
+
+Some tracking is blocked, but it's still Discord. Your messages go to Discord's servers like always. This is not an anonymous client and it won't pretend to be one.
+
+## FAQ
+
+**Will I get banned?**
+Not for using a custom client. Selfbot, spam or scam and yes. That's on you.
+
+**Why do I need a manager?**
+Because redistributing Discord's APK is how you get sued. The manager downloads Discord on your phone and patches it there.
+
+**Can I turn the deleted stuff back on?**
+You can't. Deleting it is the point.
+
+**iOS?**
+Android only, sorry.
 
 ## Credits
 
-Barecord Manager installs and updates Barecord. It's a fork of Revenge Manager with a bunch of stuff removed.
+Made by thsnek.
 
-Developed by **thsnek**.
+Manager is a fork of Revenge Manager. Credits to Palm, oSumAtrIX, Nexpid, Pylix, Fiery, Maisy, Wing, Kasi, rushii and Xinto for Revenge, Bunny and Vendetta.
 
-Credits to Palm, oSumAtrIX, Nexpid, Pylix, Fiery, Maisy, Wing, Kasi, rushii and Xinto for their work on Revenge, Bunny and Vendetta.
-
----
-
-<div align="center">
-
-Licensed under [OSL-3.0](LICENSE).
-
-<sub>Not affiliated with Discord in any way, thank goodness.</sub>
-
-</div>
+Licensed under OSL-3.0. Not affiliated with Discord, thank goodness.
