@@ -23,7 +23,7 @@ It's in beta, some things may still be broken. Android only.
 
 ## Download
 
-Get **Barecord Manager** from the [latest release](https://github.com/thsnek/barecord-manager/releases/latest), install it, tap Install. It downloads Discord 359.24 and patches it on your phone.
+Get **Barecord Manager** from the [latest release](https://github.com/thsnek/barecord-manager/releases/latest), install it, tap Install. It downloads Discord 359.24 and patches it on your phone. Join the community on [Discord](https://discord.gg/pvSUMgxGqY).
 
 Don't download `barecord-payload.apk` by itself. It's not an app. The manager grabs it automatically.
 
