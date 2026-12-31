@@ -9,69 +9,54 @@
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <header class="wrap">
-    <a class="brand" href="./"><img src="logo.png" alt="">Barecord</a>
-    <nav>
-      <a href="#removed">What's removed</a>
-      <a href="#install">Installation</a>
-      <a href="#faq">FAQ</a>
-    </nav>
-    <a class="github" href="https://github.com/thsnek/barecord-manager"><img src="icons/github.svg" alt="">GitHub <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a>
+  <header>
+    <a class="source" href="https://github.com/thsnek/barecord-manager"><img src="icons/github.svg" alt="">thsnek / <strong>barecord-manager</strong></a>
+    <nav><a href="#install">Install</a><a href="#faq">FAQ</a></nav>
   </header>
   <main>
-    <section class="wrap hero">
-      <div>
-        <div class="platform">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M1 18a11 11 0 0 1 22 0Z" fill="currentColor"/>
-            <path d="m4 4 4 6m12-6-4 6" stroke="currentColor" stroke-linecap="round" stroke-width="1.5"/>
-            <circle cx="7" cy="14" r="1" fill="white"/><circle cx="17" cy="14" r="1" fill="white"/>
-          </svg>
-          Android only <span>Beta</span>
+    <div class="overview">
+      <section>
+        <div class="title">
+          <img src="logo.png" alt="">
+          <div><h1>Barecord</h1><small>Android · Beta</small></div>
         </div>
-        <h1>Discord,<br><em>stripped back.</em></h1>
-        <p>Barecord is a Discord mod for Android that removes ads, quests, Nitro upsells, and other clutter so you can focus on your chats.</p>
+        <p>A stripped-down Discord client for Android. Barecord removes ads, paid extras, and distractions from the app you already use.</p>
         <div class="actions">
           <a class="button" href="https://github.com/thsnek/barecord-manager/releases/latest"><img src="icons/download.svg" alt="">Download Manager</a>
-          <a href="#install">How to install ↓</a>
+          <a href="#install">How to install</a>
         </div>
-      </div>
-      <div class="art" aria-hidden="true">
-        <svg viewBox="0 0 520 470" fill="none">
-          <g stroke="#bca99a" stroke-dasharray="6 7" stroke-width="1.6">
-            <ellipse cx="260" cy="235" rx="257" ry="129" transform="rotate(-32 260 235)"/>
-            <ellipse cx="260" cy="235" rx="251" ry="135" transform="rotate(32 260 235)"/>
-          </g>
-          <path stroke="#47312a" stroke-linecap="round" stroke-width="5" d="m179 77-11-25m28 22 1-17m-34 34-15-10M385 342l21 8m-31 6 13 17"/>
-          <path fill="#815e48" d="M342 49q0 17 15 18-15 1-15 18-2-17-16-18 14-1 16-18M67 254q1 14 13 15-12 1-13 15-1-14-13-15 12-1 13-15M246 387q1 18 15 19-14 1-15 19-1-18-15-19 14-1 15-19"/>
-        </svg>
-        <img class="logo" src="logo.png" alt="">
-        <i><img src="icons/megaphone.svg" alt=""></i>
-        <i><img src="icons/store.svg" alt=""></i>
-        <i><img src="icons/gift.svg" alt=""></i>
-        <i><img src="icons/gamepad-2.svg" alt=""></i>
-      </div>
-    </section>
-    <section class="band" id="removed">
-      <div class="wrap">
+      </section>
+      <section class="screens" aria-label="App screenshots">
+        <input type="radio" name="screen" id="settings" checked>
+        <label for="settings">Settings</label>
+        <a href="settings.jpg"><img src="settings.jpg" alt="Barecord settings. Open full screenshot"></a>
+        <input type="radio" name="screen" id="profile">
+        <label for="profile">Profile</label>
+        <a href="profile.jpg"><img src="profile.jpg" alt="Barecord profile. Open full screenshot"></a>
+        <input type="radio" name="screen" id="edit">
+        <label for="edit">Edit profile</label>
+        <a href="edit-profile.jpg"><img src="edit-profile.jpg" alt="Barecord profile editor. Open full screenshot"></a>
+      </section>
+      <section class="removed">
         <h2>What's removed</h2>
-        <div class="features">
-          <article><img src="icons/megaphone.svg" alt=""><h3>Ads &amp; quests</h3><p>Quests, orbs, promoted games, and sponsored content disappear.</p></article>
-          <article><img src="icons/store.svg" alt=""><h3>Shop &amp; upsells</h3><p>No shop, Nitro pitches, collectibles, or gift button beside your messages.</p></article>
-          <article><img src="icons/sparkles.svg" alt=""><h3>Profile clutter</h3><p>Profiles lose the badges, nameplates, avatar decorations, and effects.</p></article>
-          <article><img src="icons/gamepad-2.svg" alt=""><h3>Activity feeds</h3><p>The Activity tab, activity cards, and community suggestions are gone.</p></article>
-        </div>
-      </div>
-    </section>
-    <section class="wrap split" id="install">
-      <div><h2>Installation</h2><a class="button" href="https://github.com/thsnek/barecord-manager/releases/latest">Get the latest release <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></div>
+        <ul>
+          <li>Ads, quests, orbs, and sponsored games</li>
+          <li>Shop, Nitro upsells, collectibles, and gifting</li>
+          <li>Avatar decorations, profile effects, and badges</li>
+          <li>Activity tab, activity cards, and server suggestions</li>
+          <li>Bookmarks, reminders, and profile notes</li>
+        </ul>
+      </section>
+    </div>
+    <section class="split" id="install">
+      <h2>Installation</h2>
       <ol>
-        <li><h3>Download Barecord Manager</h3>Choose the Barecord Manager APK on GitHub. The Manager gets the payload automatically.</li>
+        <li><h3><a href="https://github.com/thsnek/barecord-manager/releases/latest">Download Barecord Manager</a></h3>Choose the Manager APK on GitHub. Skip the payload APK. The Manager gets it automatically.</li>
         <li><h3>Open the APK on Android</h3>Install the Manager. Android may ask you to allow installs from your browser or file manager.</li>
         <li><h3>Tap Install in the Manager</h3>The Manager downloads Discord and patches it on your phone. Follow the Android prompts to finish installing.</li>
       </ol>
     </section>
-    <section class="wrap split" id="faq">
+    <section class="split" id="faq">
       <h2>FAQ</h2>
       <div>
         <details><summary>Is Barecord an official Discord app?</summary>No. Barecord is an independent Android mod in beta. Some features may break, and using a modified client may put your account at risk.</details>
@@ -81,6 +66,6 @@
       </div>
     </section>
   </main>
-  <footer class="wrap"><strong>Barecord</strong><a href="https://github.com/thsnek/barecord-manager/blob/main/LICENSE">OSL 3.0 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></footer>
+  <footer><span>Made by thsnek · Unaffiliated with Discord</span><a href="https://github.com/thsnek/barecord-manager/blob/main/LICENSE">OSL 3.0 <svg aria-hidden="true" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M3 13 13 3M3 3h10v10"/></svg></a></footer>
 </body>
 </html>
