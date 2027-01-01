@@ -23,9 +23,26 @@ It's in beta, some things may still be broken. Android only.
 
 ## Download
 
-Get **Barecord Manager** from the [latest release](https://github.com/thsnek/barecord-manager/releases/latest), install it, tap Install. It downloads Discord 359.24 and patches it on your phone. Join the community on [Discord](https://discord.gg/pvSUMgxGqY).
+Get **Barecord Manager** from the [latest release](https://github.com/thsnek/barecord-manager/releases/latest), install it, tap Install. It downloads Discord 359.24 and patches it on your phone.
 
 Don't download `barecord-payload.apk` by itself. It's not an app. The manager grabs it automatically.
+
+## Community
+
+<div align="center">
+
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20server-795548?style=for-the-badge&logo=discord&logoColor=white)](https://discord.gg/pvSUMgxGqY)
+
+</div>
+
+Help, bug reports and removal requests go there. Plugins, themes and feature requests do not. This mod removes features. It is not adding them back.
+
+| Channel | Use it for |
+| --- | --- |
+| `#download` | Downloads |
+| `#help` | Help installing or using Barecord |
+| <code>#bug&#8209;reports</code> | Bug reports |
+| `#general` | Everything else (forum) |
 
 ## Screenshots
 
