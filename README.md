@@ -41,8 +41,8 @@ Help, bug reports and removal requests go there. Plugins, themes and feature req
 | --- | --- |
 | `#download` | Downloads |
 | `#help` | Help |
-| <code>#bug-&#8288;reports</code> | Bug reports |
-| `#general` | Everything else (forum) |
+| <code>#bug-&#8288;reports</code> | Bug reports (forum) |
+| `#general` | Everything else |
 
 ## Screenshots
 
