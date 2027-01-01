@@ -1,6 +1,6 @@
 <div align="center">
 
-<img src="logo.png" width="128" alt="Barecord logo">
+<img src="site/logo.png" width="128" alt="Barecord logo">
 
 # Barecord
 
@@ -31,7 +31,7 @@ Don't download `barecord-payload.apk` by itself. It's not an app. The manager gr
 
 | Profile | Edit Profile | Settings |
 | :---: | :---: | :---: |
-| <img src="screenshots/profile.jpg" width="240" alt="Barecord profile"> | <img src="screenshots/edit-profile.jpg" width="240" alt="Barecord edit profile"> | <img src="screenshots/settings.jpg" width="240" alt="Barecord settings"> |
+| <img src="site/profile.jpg" width="240" alt="Barecord profile"> | <img src="site/edit-profile.jpg" width="240" alt="Barecord edit profile"> | <img src="site/settings.jpg" width="240" alt="Barecord settings"> |
 
 ## Deleted
 
