@@ -40,8 +40,8 @@ Help, bug reports and removal requests go there. Plugins, themes and feature req
 | Channel | Use it for |
 | --- | --- |
 | `#download` | Downloads |
-| `#help` | Help installing or using Barecord |
-| <code>#bug&#8209;reports</code> | Bug reports |
+| `#help` | Help |
+| <code>#bug-&#8288;reports</code> | Bug reports |
 | `#general` | Everything else (forum) |
 
 ## Screenshots
