@@ -1,36 +1,14 @@
-# 👋 Contribution guidelines
+# Contributing to Barecord Manager
 
-This document describes how to contribute to Revenge Manager.
+For setup help or general questions, join the [Barecord Discord](https://discord.gg/pvSUMgxGqY).
 
-## 📖 Resources to help you get started
+## Bugs and feature requests
 
-* [Issues](https://github.com/revenge-mod/revenge-manager/issues) are where we keep track of bugs and feature requests
+Search [existing issues](https://github.com/thsnek/barecord-manager/issues) first, including closed ones.
 
-## 🙏 Submitting a feature request
+- [Report a bug](https://github.com/thsnek/barecord-manager/issues/new?template=bug_report.yml). Include your Android version, Barecord Manager version, steps to reproduce the problem, and what happened. Remove personal information from logs and screenshots.
+- [Request a feature](https://github.com/thsnek/barecord-manager/issues/new?template=feature_request.yml). Explain what you're trying to do and how the change would help.
 
-Features can be requested by opening an issue using the
-[Feature request issue template](https://github.com/revenge-mod/revenge-manager/issues/new?assignees=&labels=Feature+request&projects=&template=feature_request.yml&title=feat%3A+).
+## Pull requests
 
-> **Note**
-> Requests can be accepted or rejected at the discretion of maintainers of Revenge Manager.
-> Good motivation has to be provided for a request to be accepted.
-
-## 🐞 Submitting a bug report
-
-If you encounter a bug while using Revenge Manager, open an issue using the
-[Bug report issue template](https://github.com/revenge-mod/revenge-manager/issues/new?assignees=&labels=Bug+report&projects=&template=bug_report.yml&title=bug%3A+).
-
-## 📝 How to contribute
-
-1. Before contributing, it is recommended to open an issue to discuss your change
-   with the maintainers of Revenge Manager. This will help you determine whether your change is acceptable
-   and whether it is worth your time to implement it
-2. Development happens on the `dev` branch. Fork the repository and create your branch from `dev`
-3. Commit your changes
-4. Submit a pull request to the `dev` branch of the repository and reference issues
-   that your pull request closes in the description of your pull request
-5. Our team will review your pull request and provide feedback. Once your pull request is approved,
-   it will be merged into the `dev` branch and will be included in the next release of Revenge Manager
-
-❤️ Thank you for considering contributing to Revenge Manager,  
-Revenge
+For larger changes, open an issue first to discuss the approach. Fork the repository and create a branch from `dev` for app development. Submit your pull request against `dev`, link any related issues, and describe how you tested the change. Include screenshots for visible changes.
