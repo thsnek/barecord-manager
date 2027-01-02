@@ -59,6 +59,10 @@ Decorations are gone permanently. Don't ask for a toggle.
 
 Some tracking is blocked, but it's still Discord. Your messages go to Discord's servers like always. This is not an anonymous client and it won't pretend to be one.
 
+## Open source
+
+Everything is open source. The manager is in [thsnek/barecord-manager](https://github.com/thsnek/barecord-manager) (this repo), and the client payload that runs inside Discord is in [thsnek/barecord](https://github.com/thsnek/barecord).
+
 ## FAQ
 
 **Will I get banned?**
