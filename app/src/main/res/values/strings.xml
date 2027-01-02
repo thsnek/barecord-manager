@@ -20,22 +20,12 @@
     <string name="msg_download_verify_failed">Could not verify downloaded file, check logs for more details</string>
     <string name="msg_copied">Copied to clipboard</string>
 
-    <string name="group_download">Download APKs</string>
+    <string name="group_download">Downloading</string>
     <string name="group_patch">Patching</string>
+    <string name="group_signing">Signing</string>
     <string name="group_installing">Installing</string>
 
-    <string name="step_dl_base">Downloading Discord 359.24 (pinned)</string>
-    <string name="step_dl_lib">Downloading libraries</string>
-    <string name="step_dl_lang">Downloading language pack</string>
-    <string name="step_dl_res">Downloading resources</string>
-    <string name="step_dl_mod">Downloading Barecord</string>
 
-    <string name="step_change_icon">Painting it brown</string>
-    <string name="step_patch_manifests">Deleting trackers</string>
-    <string name="step_add_mod">Deleting ads and orbs slop</string>
-
-    <string name="step_signing">Signing Barecord</string>
-    <string name="step_installing">Installing Barecord</string>
 
     <string name="installer_success">Installed successfully</string>
     <string name="installer_aborted">Install canceled</string>
@@ -59,7 +49,6 @@
     <string name="action_copy_logs">Copy logs</string>
     <string name="action_clear_cache">Clear cache</string>
     <string name="action_confirm">Confirm</string>
-    <string name="action_start_update">Start update</string>
     <string name="action_install">Install</string>
     <string name="action_update">Update</string>
     <string name="action_reinstall">Reinstall</string>
@@ -91,10 +80,8 @@
     <string name="title_installer">Installer</string>
     <string name="title_home">Home</string>
     <string name="title_settings">Settings</string>
-    <string name="title_update">Update available!</string>
     <string name="title_about">About</string>
     <string name="title_permission_grant">Grant permissions</string>
-    <string name="title_update_available">New Barecord update available!</string>
     <string name="title_warning">Leave installer?</string>
     <string name="title_dl_failed">Download failed</string>
     <string name="title_logs">Logs</string>
@@ -119,7 +106,6 @@
     <string name="settings_dynamic_color">Dynamic color</string>
     <string name="settings_dynamic_color_description">Only available on Android 12 and up</string>
     <string name="settings_theme">Theme</string>
-    <string name="settings_check_updates">Check for Barecord updates</string>
 
     <string name="settings_customization">Customization</string>
     <string name="settings_customization_description">Customize your Barecord installation</string>
@@ -171,19 +157,22 @@
     <string name="install_method">Install method</string>
     <string name="default_installer">PackageManager (recommended)</string>
     <string name="shizuku_installer">Shizuku</string>
-    <string name="step_delete_quests">Deleting quests</string>
-    <string name="step_delete_shop">Deleting shop and nitro slop</string>
-    <string name="step_delete_decorations">Deleting decoration slop</string>
-    <string name="step_delete_checkpoint">Deleting checkpoint and wishlist</string>
-    <string name="step_delete_activity">Deleting activity tab</string>
-    <string name="step_delete_promoted">Deleting promoted games</string>
-    <string name="step_delete_templates">Deleting server templates</string>
-    <string name="step_delete_passkey">Deleting passkey button</string>
-    <string name="step_delete_gift">Deleting the gift button</string>
     <string name="step_done">Done. go chat</string>
     <string name="home_pinned">Discord 359.24</string>
+    <string name="home_payload_installed">Barecord %1$s installed</string>
+    <string name="home_payload_latest">Latest Barecord %1$s</string>
+    <string name="home_payload_size">Payload %1$s MB</string>
+    <string name="home_whats_new">What\'s new in %1$s</string>
     <string name="home_release_notes_title">v0.1.0</string>
     <string name="home_release_notes">First release of Barecord, based on Discord 359.24. Removed quests, orbs, shop, profile decorations, badges, activity cards and various promotional elements. Added local request filtering and cleaned up profiles and settings. Some things may still be broken.</string>
-    <string name="label_fun_fact">fun fact</string>
+    <string name="label_fun_fact">FUN FACT</string>
+    <string name="action_cancel">Cancel</string>
+    <string name="installer_title">Installing Barecord</string>
+    <string name="installer_discord_version">Discord %1$s.%2$s</string>
     <string name="about_credits">Barecord Manager installs and updates Barecord. It\'s a fork of Revenge Manager with a bunch of stuff removed.\n\nDeveloped by thsnek.\n\nCredits to Palm, oSumAtrIX, Nexpid, Pylix, Fiery, Maisy, Wing, Kasi, rushii and Xinto for their work on Revenge, Bunny and Vendetta.\n\nLicensed under OSL-3.0.\n\nNot affiliated with Discord in any way, thank goodness.</string>
+    <string name="manager_update_title">Manager update available</string>
+    <string name="manager_update_version">Barecord Manager %1$s</string>
+    <string name="manager_update_size">%1$s MB</string>
+    <string name="manager_update_action">Update</string>
+    <string name="manager_update_later">Later</string>
 </resources>

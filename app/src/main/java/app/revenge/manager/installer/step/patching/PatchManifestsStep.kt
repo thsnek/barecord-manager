@@ -22,7 +22,7 @@ class PatchManifestsStep : Step() {
     private val preferences: PreferenceManager by inject()
 
     override val group = StepGroup.PATCHING
-    override val nameRes = R.string.step_patch_manifests
+    override val nameRes = R.string.group_patch
 
     override suspend fun run(runner: StepRunner) {
         val baseApk = runner.getCompletedStep<DownloadBaseStep>().workingCopy

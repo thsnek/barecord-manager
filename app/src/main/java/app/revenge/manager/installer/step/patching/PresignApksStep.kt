@@ -24,8 +24,8 @@ class PresignApksStep(
     private val signedDir: File
 ) : Step() {
 
-    override val group = StepGroup.INSTALLING
-    override val nameRes = R.string.step_signing
+    override val group = StepGroup.SIGNING
+    override val nameRes = R.string.group_signing
 
     override suspend fun run(runner: StepRunner) {
         val baseApk = runner.getCompletedStep<DownloadBaseStep>().workingCopy

@@ -15,7 +15,7 @@ class DownloadLangStep(
     version: String
 ): DownloadStep() {
 
-    override val nameRes = R.string.step_dl_lang
+    override val nameRes = R.string.group_download
 
     override val downloadMirrorUrlPath: String = "/tracker/download/$version/config.en"
     override val destination = dir.resolve("config.en-$version.apk")

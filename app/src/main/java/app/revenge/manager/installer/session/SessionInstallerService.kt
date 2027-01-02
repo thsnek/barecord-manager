@@ -6,9 +6,16 @@ import android.content.pm.PackageInstaller
 import android.os.IBinder
 import app.revenge.manager.R
 import app.revenge.manager.ui.activity.MainActivity
+import app.revenge.manager.domain.manager.InstallManager
+import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.utils.showToast
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
 
-class InstallService : Service() {
+class InstallService : Service(), KoinComponent {
+
+    private val prefs: PreferenceManager by inject()
+    private val installManager: InstallManager by inject()
 
     private val messages = mapOf(
         PackageInstaller.STATUS_FAILURE to R.string.install_fail_generic,
@@ -31,12 +38,30 @@ class InstallService : Service() {
                 startActivity(confirmationIntent)
             }
 
-            PackageInstaller.STATUS_SUCCESS -> if (isInstall) showToast(R.string.installer_success)
+            PackageInstaller.STATUS_SUCCESS -> {
+                if (isInstall) {
+                    // Only now is the pending payload actually installed.
+                    if (prefs.pendingModuleVersion.isNotBlank()) {
+                        prefs.moduleVersion = prefs.pendingModuleVersion
+                    }
+                    prefs.pendingModuleVersion = ""
+                    installManager.getInstalled()
+                    showToast(R.string.installer_success)
+                } else {
+                    prefs.moduleVersion = ""
+                    prefs.pendingModuleVersion = ""
+                    installManager.getInstalled()
+                }
+            }
 
-            PackageInstaller.STATUS_FAILURE_ABORTED -> if (isInstall) showToast(R.string.installer_aborted)
+            PackageInstaller.STATUS_FAILURE_ABORTED -> if (isInstall) {
+                prefs.pendingModuleVersion = ""
+                showToast(R.string.installer_aborted)
+            }
 
             else -> {
                 if (isInstall) {
+                    prefs.pendingModuleVersion = ""
                     messages[statusCode]?.let(::showToast)
 
                     // Send error messages back to the activity for debugging (to be received by InstallerScreen)

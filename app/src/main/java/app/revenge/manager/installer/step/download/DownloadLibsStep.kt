@@ -21,7 +21,7 @@ class DownloadLibsStep(
      */
     private val arch = Build.SUPPORTED_ABIS.first().replace("-v", "_v")
 
-    override val nameRes = R.string.step_dl_lib
+    override val nameRes = R.string.group_download
 
     override val downloadMirrorUrlPath: String = "/tracker/download/$version/config.$arch"
     override val destination = dir.resolve("config.$arch-$version.apk")

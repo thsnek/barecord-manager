@@ -3,6 +3,7 @@ package app.revenge.manager.installer.shizuku
 import android.content.Context
 import app.revenge.manager.R
 import app.revenge.manager.domain.manager.InstallManager
+import app.revenge.manager.domain.manager.PreferenceManager
 import app.revenge.manager.installer.Installer
 import app.revenge.manager.utils.showToast
 import kotlinx.coroutines.Dispatchers
@@ -15,6 +16,7 @@ import java.io.File
 class ShizukuInstaller(private val context: Context) : Installer, KoinComponent {
 
     val installManager: InstallManager by inject()
+    val prefs: PreferenceManager by inject()
 
     override suspend fun installApks(silent: Boolean, vararg apks: File) {
         if (!ShizukuPermissions.waitShizukuPermissions()) {
@@ -39,8 +41,16 @@ class ShizukuInstaller(private val context: Context) : Installer, KoinComponent 
                 throw RuntimeException("Failed to move ${it.absolutePath} to temp dir")
         }
 
-        val installCommand = "pm install ${movedApks.joinToString(" ") { it.absolutePath }}"
-        executeShellCommand(installCommand)
+        val installCommand = "pm install -r ${movedApks.joinToString(" ") { it.absolutePath }}"
+        val result = executeShellCommand(installCommand)
+        if (!result.contains("Success")) {
+            prefs.pendingModuleVersion = ""
+            throw RuntimeException("Failed to install: $result")
+        }
+        if (prefs.pendingModuleVersion.isNotBlank()) {
+            prefs.moduleVersion = prefs.pendingModuleVersion
+        }
+        prefs.pendingModuleVersion = ""
 
         installManager.getInstalled()
         movedApks.forEach {

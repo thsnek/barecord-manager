@@ -2,6 +2,8 @@ package app.revenge.manager.ui.screen.home
 
 import androidx.compose.animation.AnimatedVisibility
 import androidx.compose.foundation.basicMarquee
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -15,16 +17,18 @@ import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.OpenInNew
 import androidx.compose.material.icons.outlined.Settings
 import androidx.compose.material3.Button
+import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ElevatedCard
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
-import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
+import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
@@ -63,6 +67,8 @@ class HomeScreen : Screen {
         val prefs: PreferenceManager = get()
         val viewModel: HomeViewModel = getScreenModel()
 
+        LaunchedEffect(Unit) { viewModel.refreshPayloadRelease() }
+
         val currentVersion = remember {
             DiscordVersion.fromVersionCode(viewModel.installManager.current?.versionCode.toString())
         }
@@ -79,20 +85,16 @@ class HomeScreen : Screen {
         StoragePermissionsDialog()
         BatteryOptimizationDialog()
 
-        if (
-            viewModel.showUpdateDialog &&
-            viewModel.release != null &&
-            !BuildConfig.DEBUG
-        ) {
+        if (viewModel.showManagerUpdateDialog && viewModel.managerRelease != null) {
             var progress by remember { mutableStateOf<Float?>(null) }
-
             UpdateDialog(
-                release = viewModel.release!!,
-                isUpdating = viewModel.isUpdating,
+                release = viewModel.managerRelease!!,
+                asset = viewModel.managerAsset,
+                isUpdating = viewModel.isUpdatingManager,
                 progress = progress,
-                onDismiss = { viewModel.showUpdateDialog = false },
+                onDismiss = { viewModel.showManagerUpdateDialog = false },
                 onConfirm = {
-                    viewModel.downloadAndInstallUpdate { newProgress -> progress = newProgress }
+                    viewModel.downloadAndInstallManagerUpdate { progress = it }
                 }
             )
         }
@@ -101,6 +103,8 @@ class HomeScreen : Screen {
 
         Scaffold(
             topBar = { TitleBar() },
+            containerColor = MaterialTheme.colorScheme.background,
+            contentColor = MaterialTheme.colorScheme.onBackground,
         ) { pv ->
             Column(
                 horizontalAlignment = Alignment.CenterHorizontally,
@@ -108,6 +112,7 @@ class HomeScreen : Screen {
                 modifier = Modifier
                     .padding(pv)
                     .padding(16.dp)
+                    .verticalScroll(rememberScrollState())
                     .fillMaxWidth()
             ) {
                 AppIcon(
@@ -118,13 +123,14 @@ class HomeScreen : Screen {
 
                 Text(
                     text = "Barecord",
-                    style = MaterialTheme.typography.titleLarge
+                    style = MaterialTheme.typography.titleLarge,
+                    color = MaterialTheme.colorScheme.onBackground
                 )
 
                 Text(
                     text = stringResource(R.string.app_description),
                     style = MaterialTheme.typography.bodyMedium,
-                    color = LocalContentColor.current.copy(alpha = 0.7f),
+                    color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.85f),
                     textAlign = TextAlign.Center
                 )
 
@@ -139,7 +145,7 @@ class HomeScreen : Screen {
                                 currentVersion.toString()
                             ),
                             style = MaterialTheme.typography.labelLarge,
-                            color = LocalContentColor.current.copy(alpha = 0.5f),
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f),
                             textAlign = TextAlign.Center
                         )
                     }
@@ -147,19 +153,39 @@ class HomeScreen : Screen {
                     Text(
                         text = stringResource(R.string.home_pinned),
                         style = MaterialTheme.typography.labelLarge,
-                        color = LocalContentColor.current.copy(alpha = 0.5f),
+                        color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f),
                         textAlign = TextAlign.Center
                     )
+
+                    if (prefs.moduleVersion.isNotBlank() && viewModel.installManager.current != null) {
+                        Text(
+                            text = stringResource(R.string.home_payload_installed, prefs.moduleVersion),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
+
+                    viewModel.latestPayload?.let { release ->
+                        Text(
+                            text = stringResource(R.string.home_payload_latest, release.tagName),
+                            style = MaterialTheme.typography.labelLarge,
+                            color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.75f),
+                            textAlign = TextAlign.Center
+                        )
+                    }
                 }
 
                 Button(
                     onClick = {
+                        viewModel.markInstallStarted()
                         navigator.navigate(InstallerScreen(latestVersion))
                     },
                     enabled = (prefs.allowDowngrade || latestVersion >= (currentVersion ?: Constants.DUMMY_VERSION)),
                     modifier = Modifier.fillMaxWidth()
                 ) {
                     val label = when {
+                        viewModel.payloadUpdateAvailable -> R.string.action_update
                         currentVersion == null -> R.string.action_install
                         currentVersion == latestVersion -> R.string.action_reinstall
                         latestVersion > currentVersion -> R.string.action_update
@@ -200,19 +226,38 @@ class HomeScreen : Screen {
                 }
 
                 ElevatedCard(
-                    modifier = Modifier.fillMaxWidth()
+                    modifier = Modifier.fillMaxWidth(),
+                    colors = CardDefaults.elevatedCardColors(
+                        containerColor = MaterialTheme.colorScheme.surface,
+                        contentColor = MaterialTheme.colorScheme.onSurface,
+                    )
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp),
                         verticalArrangement = Arrangement.spacedBy(8.dp)
                     ) {
+                        val release = viewModel.latestPayload
                         Text(
-                            text = stringResource(R.string.home_release_notes_title),
-                            style = MaterialTheme.typography.titleMedium
+                            text = if (release != null) stringResource(R.string.home_whats_new, release.tagName)
+                                else stringResource(R.string.home_release_notes_title),
+                            style = MaterialTheme.typography.titleMedium,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
+                        viewModel.payloadAsset?.let { asset ->
+                            Text(
+                                text = stringResource(
+                                    R.string.home_payload_size,
+                                    String.format("%.2f", asset.size / 1024.0 / 1024.0)
+                                ),
+                                style = MaterialTheme.typography.labelLarge,
+                                color = MaterialTheme.colorScheme.onSurface.copy(alpha = 0.75f)
+                            )
+                        }
                         Text(
-                            text = stringResource(R.string.home_release_notes),
-                            style = MaterialTheme.typography.bodyMedium
+                            text = release?.body?.takeIf { it.isNotBlank() }
+                                ?: stringResource(R.string.home_release_notes),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurface
                         )
                     }
                 }
@@ -224,8 +269,18 @@ class HomeScreen : Screen {
     @OptIn(ExperimentalMaterial3Api::class)
     private fun TitleBar() {
         TopAppBar(
-            title = { Text(stringResource(R.string.title_home)) },
-            actions = { Actions() }
+            title = {
+                Text(
+                    stringResource(R.string.title_home),
+                    color = MaterialTheme.colorScheme.onBackground
+                )
+            },
+            actions = { Actions() },
+            colors = TopAppBarDefaults.topAppBarColors(
+                containerColor = MaterialTheme.colorScheme.background,
+                titleContentColor = MaterialTheme.colorScheme.onBackground,
+                actionIconContentColor = MaterialTheme.colorScheme.onBackground,
+            )
         )
     }
 

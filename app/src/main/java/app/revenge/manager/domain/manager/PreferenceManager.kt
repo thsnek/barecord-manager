@@ -25,7 +25,11 @@ class PreferenceManager(context: Context) :
     // Pinned Discord version. 359024 = 359.24 Stable. Update only when necessary.
     var discordVersion by stringPreference("discord_version", "359024")
 
+    // Payload version in the installed Barecord, set only after install succeeds.
     var moduleVersion by stringPreference("module_version", "")
+
+    // Payload version being installed, promoted to moduleVersion on success.
+    var pendingModuleVersion by stringPreference("pending_module_version", "")
 
     var patchIcon by booleanPreference("patch_icon", true)
 

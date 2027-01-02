@@ -42,3 +42,19 @@ data class DiscordVersion(
     }
 
 }
+/** Compare payload versions like "v0.1.8" / "0.1.8". Returns null if unparseable. */
+fun comparePayloadVersions(a: String, b: String): Int? {
+    fun parts(v: String): List<Int>? {
+        val nums = v.trim().removePrefix("v").removePrefix("V")
+            .split(Regex("[^0-9]+")).filter { it.isNotEmpty() }
+            .map { it.toIntOrNull() ?: return null }
+        return nums.ifEmpty { null }
+    }
+    val pa = parts(a) ?: return null
+    val pb = parts(b) ?: return null
+    for (i in 0 until maxOf(pa.size, pb.size)) {
+        val d = pa.getOrElse(i) { 0 }.compareTo(pb.getOrElse(i) { 0 })
+        if (d != 0) return d
+    }
+    return 0
+}

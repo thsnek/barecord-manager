@@ -15,7 +15,7 @@ class DownloadResourcesStep(
     version: String
 ): DownloadStep() {
 
-    override val nameRes = R.string.step_dl_res
+    override val nameRes = R.string.group_download
 
     override val downloadMirrorUrlPath: String = "/tracker/download/$version/config.xxhdpi"
     override val destination = dir.resolve("config.xxhdpi-$version.apk")

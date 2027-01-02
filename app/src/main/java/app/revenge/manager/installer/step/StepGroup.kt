@@ -18,6 +18,11 @@ enum class StepGroup(@StringRes val nameRes: Int) {
     PATCHING(R.string.group_patch),
 
     /**
+     * Pre-signing splits and injecting/signing the final base APK
+     */
+    SIGNING(R.string.group_signing),
+
+    /**
      * Only contains the [install step][app.revenge.manager.installer.step.installing.InstallStep]
      */
     INSTALLING(R.string.group_installing)

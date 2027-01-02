@@ -27,14 +27,6 @@ abstract class Step: KoinComponent {
     abstract val nameRes: Int
 
     /**
-     * Labels shown for this step in the installer UI. One real step can
-     * carry several blunt labels when it does several deletions at once.
-     * Labels only complete when the real step completes.
-     */
-    open val displayLabels: List<Int>
-        get() = listOf(nameRes)
-
-    /**
      * Current status for this step
      */
     var status by mutableStateOf(StepStatus.QUEUED)

@@ -18,7 +18,7 @@ class DownloadModStep(
     workingDir: File
 ): DownloadStep() {
 
-    override val nameRes = R.string.step_dl_mod
+    override val nameRes = R.string.group_download
 
     override val downloadFullUrl: String = BuildConfig.PAYLOAD_URL
     override val destination = preferenceManager.moduleLocation

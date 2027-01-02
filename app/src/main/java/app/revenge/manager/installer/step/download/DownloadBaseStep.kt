@@ -15,7 +15,7 @@ class DownloadBaseStep(
     version: String
 ): DownloadStep() {
 
-    override val nameRes = R.string.step_dl_base
+    override val nameRes = R.string.group_download
 
     override val downloadMirrorUrlPath: String = "/tracker/download/$version/base"
     override val destination = dir.resolve("base-$version.apk")

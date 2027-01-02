@@ -27,8 +27,8 @@ android {
         buildConfigField("String", "REPO", "\"thsnek/barecord\"")
         // Barecord payload download, from the barecord repo releases.
         buildConfigField("String", "PAYLOAD_URL", "\"https://github.com/thsnek/barecord/releases/latest/download/barecord-payload.apk\"")
-        buildConfigField("String", "MANAGER_REPO", "\"thsnek/revenge-manager\"")
-        buildConfigField("String", "ORG_LINK", "\"https://github.com/thsnek/revenge-manager\"")
+        buildConfigField("String", "MANAGER_REPO", "\"thsnek/barecord-manager\"")
+        buildConfigField("String", "ORG_LINK", "\"https://github.com/thsnek/barecord-manager\"")
         buildConfigField("String", "INVITE_LINK", "\"https://github.com/thsnek\"")
         buildConfigField("String", "MODDED_APP_PACKAGE_NAME", "\"app.barecord\"")
         buildConfigField("int", "MODDED_APP_ICON", "0xFF3E2723")

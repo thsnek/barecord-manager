@@ -63,9 +63,6 @@ class InstallerViewModel(
     var backDialogOpened by mutableStateOf(false)
         private set
 
-    var expandedGroup by mutableStateOf<StepGroup?>(null)
-        private set
-
     fun logError(msg: String?) {
         runner.logger.e("")
         runner.logger.e(msg)
@@ -86,10 +83,6 @@ class InstallerViewModel(
 
     fun dismissDownloadFailedDialog() {
         runner.downloadErrored = false
-    }
-
-    fun expandGroup(group: StepGroup?) {
-        expandedGroup = group
     }
 
     fun launchMod() {

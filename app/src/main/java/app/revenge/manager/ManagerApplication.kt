@@ -16,7 +16,6 @@ class ManagerApplication : Application() {
 
     override fun onCreate() {
         super.onCreate()
-        initNotificationChannels()
 
         startKoin {
             androidContext(this@ManagerApplication)
@@ -28,21 +27,10 @@ class ManagerApplication : Application() {
             )
         }
 
-        // No periodic update checks. Barecord checks its own releases on Home.
+        // No update checks. Ever.
         WorkManager.getInstance(applicationContext)
             .cancelUniqueWork("app.revenge.manager.UPDATE_CHECK")
     }
 
-    private fun initNotificationChannels() {
-        val nm = getSystemService(Context.NOTIFICATION_SERVICE) as NotificationManager
-
-        val updates = NotificationChannel(
-            "${BuildConfig.APPLICATION_ID}.notifications.UPDATE",
-            "Barecord updates",
-            NotificationManager.IMPORTANCE_DEFAULT
-        )
-
-        nm.createNotificationChannel(updates)
-    }
 
 }

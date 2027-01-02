@@ -34,12 +34,7 @@ class InstallStep(
     private val context: Context by inject()
 
     override val group = StepGroup.INSTALLING
-    override val nameRes = R.string.step_installing
-
-    override val displayLabels = listOf(
-        R.string.step_installing,
-        R.string.step_done,
-    )
+    override val nameRes = R.string.group_installing
 
     override suspend fun run(runner: StepRunner) {
         runner.logger.i("Installing apks")

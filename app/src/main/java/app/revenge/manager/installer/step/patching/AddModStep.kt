@@ -20,23 +20,8 @@ class AddModStep(
     private val lspatchedDir: File
 ) : Step() {
 
-    override val group = StepGroup.PATCHING
-    override val nameRes = R.string.step_add_mod
-
-    // The payload does these deletions at runtime. They complete together
-    // when the payload is injected, not before.
-    override val displayLabels = listOf(
-        R.string.step_add_mod,
-        R.string.step_delete_quests,
-        R.string.step_delete_shop,
-        R.string.step_delete_decorations,
-        R.string.step_delete_checkpoint,
-        R.string.step_delete_activity,
-        R.string.step_delete_promoted,
-        R.string.step_delete_templates,
-        R.string.step_delete_passkey,
-        R.string.step_delete_gift,
-    )
+    override val group = StepGroup.SIGNING
+    override val nameRes = R.string.group_signing
 
     override suspend fun run(runner: StepRunner) {
         val mod = runner.getCompletedStep<DownloadModStep>().workingCopy
